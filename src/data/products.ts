@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset';
 /**
  * Product catalogue. Only visual facts taken from the supplied can designs live here.
  * Ingredients, nutrition, can size, price and availability are deliberately `null`
@@ -41,9 +42,9 @@ export const families: FlavourFamily[] = ['classic', 'fruit', 'fresh', 'heritage
 export const getProduct = (slug: string | undefined) => products.find((p) => p.slug === slug);
 
 export const productImage = (slug: string) => ({
-  avif: `/products/${slug}.avif 1x, /products/${slug}@2x.avif 2x`,
-  webp: `/products/${slug}.webp 1x, /products/${slug}@2x.webp 2x`,
-  src: `/products/${slug}@2x.webp`,
+  avif: `${asset(`/products/${slug}.avif`)} 1x, ${asset(`/products/${slug}@2x.avif`)} 2x`,
+  webp: `${asset(`/products/${slug}.webp`)} 1x, ${asset(`/products/${slug}@2x.webp`)} 2x`,
+  src: asset(`/products/${slug}@2x.webp`),
   width: 300,
   height: 894,
 });

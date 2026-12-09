@@ -1,4 +1,5 @@
 import { productImage } from '../data/products';
+import { asset } from '../lib/asset';
 
 interface Props {
   slug: string;
@@ -34,8 +35,8 @@ export function CanImage({ slug, alt, className = '', eager = false }: Props) {
 export function Photo({ name, alt, className = '', eager = false, imgClassName = '' }: { name: string; alt: string; className?: string; eager?: boolean; imgClassName?: string }) {
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={`/images/${name}.avif`} />
-      <img src={`/images/${name}.webp`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className={imgClassName} draggable={false} />
+      <source type="image/avif" srcSet={asset(`/images/${name}.avif`)} />
+      <img src={asset(`/images/${name}.webp`)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className={imgClassName} draggable={false} />
     </picture>
   );
 }

@@ -1,0 +1,97 @@
+// Asset pipeline: logo transparency, can cutouts, background crops. Run: node scripts/process-assets.cjs
+const sharp = require('sharp');
+const path = require('path');
+const SRC = path.join(__dirname, '..', 'assets-src');
+const PUB = path.join(__dirname, '..', 'public');
+
+async function logo() {
+  // Logo sits on pure black. "Unmultiply" black: alpha from brightness, colours restored,
+  // anything brighter than T stays fully opaque so the mark keeps its exact look.
+  const { data, info } = await sharp(path.join(SRC, 'logo-master.webp')).raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const out = Buffer.alloc(width * height * 4);
+  const T = 70, FLOOR = 10;
+  for (let i = 0, j = 0; i < data.length; i += channels, j += 4) {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const m = Math.max(r, g, b);
+    let a = m <= FLOOR ? 0 : Math.min(1, (m - FLOOR) / (T - FLOOR));
+    if (a > 0 && a < 1) {
+      out[j] = Math.min(255, r / a); out[j + 1] = Math.min(255, g / a); out[j + 2] = Math.min(255, b / a);
+    } else { out[j] = r; out[j + 1] = g; out[j + 2] = b; }
+    out[j + 3] = Math.round(a * 255);
+  }
+  const img = sharp(out, { raw: { width, height, channels: 4 } });
+  const trimmed = await img.png().toBuffer();
+  const t = await sharp(trimmed).trim({ threshold: 1 }).png().toBuffer({ resolveWithObject: true });
+  await sharp(t.data).png({ compressionLevel: 9 }).toFile(path.join(PUB, 'brand', 'kavkaz-logo.png'));
+  await sharp(t.data).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(PUB, 'brand', 'kavkaz-logo.webp'));
+  await sharp(t.data).resize({ width: 480 }).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(PUB, 'brand', 'kavkaz-logo-480.webp'));
+  console.log('logo', t.info.width, t.info.height);
+  return t.data;
+}
+
+const CANS = [
+  ['original', 52, 210], ['zero-sugar', 212, 362], ['ice', 365, 515], ['pomegranate', 518, 668],
+  ['wild-berry', 670, 820], ['lemon-mint', 822, 972], ['black-cherry', 975, 1122], ['mango-passion-fruit', 1124, 1272],
+  ['caucasus-herbs', 1276, 1425], ['peach', 1427, 1577], ['tarchun', 1580, 1730],
+];
+async function cans() {
+  const top = 283, bottom = 730, h = bottom - top;
+  for (const [slug, l, r] of CANS) {
+    const w = r - l;
+    const cap = 9, rad = 12;
+    // can silhouette: rounded shoulders, elliptical rim at top and bottom
+    const svg = `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 3 ${cap + rad} Q 3 ${cap} ${rad + 3} ${cap - 2} Q ${w / 2} -2 ${w - rad - 3} ${cap - 2} Q ${w - 3} ${cap} ${w - 3} ${cap + rad}
+               L ${w - 3} ${h - cap - 8} Q ${w / 2} ${h + 4} 3 ${h - cap - 8} Z" fill="#fff"/></svg>`;
+    const mask = await sharp(Buffer.from(svg)).blur(0.6).png().toBuffer();
+    const base = sharp(path.join(SRC, 'cans-lineup.webp')).extract({ left: l, top, width: w, height: h }).ensureAlpha();
+    const cut = await base.composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+    for (const scale of [1, 2]) {
+      const pipe = sharp(cut).resize({ width: w * scale, kernel: 'lanczos3' }).sharpen({ sigma: scale > 1 ? 0.8 : 0.3 });
+      const suffix = scale === 1 ? '' : '@2x';
+      await pipe.clone().webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(PUB, 'products', `${slug}${suffix}.webp`));
+      await pipe.clone().avif({ quality: 60 }).toFile(path.join(PUB, 'products', `${slug}${suffix}.avif`));
+    }
+  }
+  console.log('cans', CANS.length);
+}
+
+async function backgrounds() {
+  const L = path.join(SRC, 'cans-lineup.webp');
+  const D = path.join(SRC, 'screendesign.webp');
+  const jobs = [
+    // [name, src, extract, outWidth]
+    ['mountains-left', L, { left: 0, top: 40, width: 700, height: 250 }, 1800],
+    ['mountains-right', L, { left: 1090, top: 40, width: 684, height: 250 }, 1800],
+    ['hero-scene', D, { left: 420, top: 44, width: 410, height: 396 }, 1100],
+    ['heritage-eagle', D, { left: 330, top: 998, width: 498, height: 152 }, 1800],
+    ['sport', D, { left: 0, top: 1153, width: 290, height: 130 }, 900],
+    ['lifestyle', D, { left: 260, top: 1153, width: 330, height: 130 }, 900],
+    ['nature', D, { left: 560, top: 1153, width: 268, height: 130 }, 900],
+    ['mountains-mobile', D, { left: 836, top: 870, width: 188, height: 130 }, 900],
+    ['mindset', D, { left: 0, top: 790, width: 330, height: 204 }, 1000],
+    ['ice-can-closeup', D, { left: 0, top: 1288, width: 330, height: 100 }, 1200],
+    ['lineup-full', L, { left: 0, top: 0, width: 1774, height: 887 }, 1774],
+  ];
+  for (const [name, src, ex, ow] of jobs) {
+    const p = sharp(src).extract(ex).resize({ width: ow, kernel: 'lanczos3' }).modulate({ saturation: 1.02 });
+    await p.clone().webp({ quality: 80 }).toFile(path.join(PUB, 'images', `${name}.webp`));
+    await p.clone().avif({ quality: 50 }).toFile(path.join(PUB, 'images', `${name}.avif`));
+  }
+  console.log('backgrounds', jobs.length);
+}
+
+async function social(logoBuf) {
+  // OG image 1200x630: lineup background + logo
+  const bg = await sharp(path.join(SRC, 'cans-lineup.webp')).resize(1200, 630, { fit: 'cover' }).jpeg().toBuffer();
+  await sharp(bg).jpeg({ quality: 85 }).toFile(path.join(PUB, 'og-image.jpg'));
+  // favicon: eagle mark area from transparent logo (top part)
+  const meta = await sharp(logoBuf).metadata();
+  const mark = await sharp(logoBuf).extract({ left: Math.round(meta.width * 0.2), top: 0, width: Math.round(meta.width * 0.6), height: Math.round(meta.height * 0.5) }).trim({ threshold: 1 }).png().toBuffer();
+  const sq = await sharp(mark).resize(180, 180, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  await sharp({ create: { width: 180, height: 180, channels: 4, background: '#080F14' } }).composite([{ input: sq }]).png().toFile(path.join(PUB, 'apple-touch-icon.png'));
+  await sharp(sq).resize(64, 64).png().toFile(path.join(PUB, 'favicon.png'));
+}
+
+(async () => { const lb = await logo(); await cans(); await backgrounds(); await social(lb); })();

@@ -15,7 +15,11 @@
   --font-alt: 'Rajdhani', 'Barlow Condensed', 'Roboto Condensed', sans-serif;
   --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* One motion curve for the whole site: soft ease-in + ease-out (easeInOutCubic) */
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-smooth-soft: cubic-bezier(0.45, 0, 0.55, 1); /* easeInOutQuad — for small hover moves */
+  --default-transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  --default-transition-duration: 450ms;
   --breakpoint-xs: 26rem;
 }
 
@@ -143,9 +147,23 @@ body {
   100% { transform: translateY(200%); }
 }
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
+/* crossfade helper used for swapped content (carousel labels, sticky can) */
+@utility swap-in { animation: fadeIn 0.9s var(--ease-smooth) both; }
+
+/* Dialog: fade + lift in and out (CSS-only, discrete transitions) */
+dialog {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.5s var(--ease-smooth), transform 0.5s var(--ease-smooth), overlay 0.5s allow-discrete, display 0.5s allow-discrete;
+}
+dialog[open] { opacity: 1; transform: none; }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(16px) scale(0.98); } }
+dialog::backdrop { opacity: 0; transition: opacity 0.5s var(--ease-smooth), overlay 0.5s allow-discrete, display 0.5s allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
 @keyframes logoReveal {
   from { opacity: 0; filter: blur(8px); transform: translateY(-6px); }
   to { opacity: 1; filter: blur(0); transform: none; }

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CanImage, Photo } from '../../components/CanImage';
 import { Button } from '../../components/Button';
-import { gsap, isLowPower, prefersReducedMotion } from '../../lib/motion';
+import { gsap, isLowPower, prefersReducedMotion, EASE, SCRUB } from '../../lib/motion';
 
 export function Hero() {
   const { t } = useTranslation();
@@ -12,19 +12,20 @@ export function Hero() {
   useLayoutEffect(() => {
     if (!root.current || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-      tl.fromTo('[data-hero="bg"]', { scale: 1.18, opacity: 0 }, { scale: 1.06, opacity: 1, duration: 2.4 })
-        .fromTo('[data-hero="line"] > span', { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.35)
-        .fromTo('[data-hero="fade"]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0.8)
-        .fromTo('[data-hero="can"]', { opacity: 0, y: 80, rotate: -6 }, { opacity: 1, y: 0, rotate: -3, duration: 1.8 }, 0.4);
+      // intro — every step eases in and out; layers overlap so nothing starts or stops abruptly
+      const tl = gsap.timeline({ defaults: { ease: EASE } });
+      tl.fromTo('[data-hero="bg-intro"]', { scale: 1.14, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.8, ease: 'sine.inOut' })
+        .fromTo('[data-hero="line"] > span', { yPercent: 110 }, { yPercent: 0, duration: 1.6, stagger: 0.18 }, 0.3)
+        .fromTo('[data-hero="fade"]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.4, stagger: 0.12 }, 0.9)
+        .fromTo('[data-hero="can"]', { opacity: 0, y: 70, rotate: -7 }, { opacity: 1, y: 0, rotate: -3, duration: 2.2 }, 0.4);
 
       // slow camera drift + multi-layer parallax on scroll
       const strength = isLowPower() ? 0.5 : 1;
-      const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('[data-hero="bg"]', { yPercent: 14 * strength, scale: 1.14, ease: 'none', scrollTrigger: st });
-      gsap.to('[data-hero="mist"]', { yPercent: -30 * strength, ease: 'none', scrollTrigger: st });
-      gsap.to('[data-hero="can-wrap"]', { yPercent: -18 * strength, ease: 'none', scrollTrigger: st });
-      gsap.to('[data-hero="copy"]', { yPercent: 22 * strength, opacity: 0.2, ease: 'none', scrollTrigger: st });
+      const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: SCRUB };
+      gsap.to('[data-hero="bg"]', { yPercent: 14 * strength, scale: 1.08, ease: 'sine.inOut', scrollTrigger: st });
+      gsap.to('[data-hero="mist"]', { yPercent: -30 * strength, ease: 'sine.inOut', scrollTrigger: st });
+      gsap.to('[data-hero="can-wrap"]', { yPercent: -18 * strength, ease: 'sine.inOut', scrollTrigger: st });
+      gsap.to('[data-hero="copy"]', { yPercent: 22 * strength, opacity: 0.2, ease: 'sine.inOut', scrollTrigger: st });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -34,7 +35,9 @@ export function Hero() {
       {/* Layer 1 — mountain backdrop */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <div data-hero="bg" className="absolute inset-0 origin-[70%_40%]">
-          <Photo name="mountains-right" alt="" eager className="block size-full" imgClassName="size-full object-cover object-[70%_center] opacity-80" />
+          <div data-hero="bg-intro" className="absolute inset-0 origin-[70%_40%]">
+            <Photo name="mountains-right" alt="" eager className="block size-full" imgClassName="size-full object-cover object-[70%_center] opacity-80" />
+          </div>
         </div>
       </div>
       {/* Layer 2 — light, mist and readability gradients */}

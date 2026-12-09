@@ -4,6 +4,14 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Site-wide motion tokens — every animation eases in AND out. */
+export const EASE = 'power3.inOut';      // entrances, reveals, masks
+export const EASE_SOFT = 'sine.inOut';   // long, gentle moves
+export const SCRUB = 1.2;                // seconds of smoothing for scroll-linked motion
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+gsap.defaults({ ease: EASE, duration: 1.1 });
+
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -17,7 +25,7 @@ let lenis: Lenis | null = null;
 
 export function startSmoothScroll() {
   if (lenis || prefersReducedMotion()) return lenis;
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true, touchMultiplier: 1 });
+  lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis?.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -27,7 +35,7 @@ export function startSmoothScroll() {
 export const getLenis = () => lenis;
 
 export function scrollToTop(immediate = false) {
-  if (lenis) lenis.scrollTo(0, { immediate });
+  if (lenis) lenis.scrollTo(0, immediate ? { immediate: true } : { duration: 1.6, easing: easeInOutCubic });
   else window.scrollTo({ top: 0, behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 

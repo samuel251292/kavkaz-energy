@@ -66,13 +66,23 @@ export function Collection({ index, onChange }: Props) {
       id="collection"
       aria-labelledby="collection-title"
       style={accentStyle(active)}
-      className="relative isolate overflow-hidden bg-deep py-24 transition-colors duration-700 lg:py-36"
+      className="relative isolate overflow-hidden bg-deep py-24 lg:py-36"
     >
-      {/* flavour-driven background */}
-      <div aria-hidden className="absolute inset-0 -z-10 transition-[background] duration-1000"
-        style={{ background: `radial-gradient(ellipse 60% 55% at 50% 58%, rgb(${active.accentRgb} / 0.28), transparent 70%), linear-gradient(180deg, var(--color-deep), ${active.accentDeep} 60%, var(--color-deep))` }} />
+      {/* flavour-driven background — one layer per flavour, crossfaded (CSS can't tween gradients) */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        {products.map((p, i) => (
+          <div
+            key={p.slug}
+            className="absolute inset-0 transition-opacity duration-[1400ms] ease-smooth"
+            style={{
+              opacity: i === index ? 1 : 0,
+              background: `radial-gradient(ellipse 60% 55% at 50% 58%, rgb(${p.accentRgb} / 0.28), transparent 70%), linear-gradient(180deg, var(--color-deep), ${p.accentDeep} 60%, var(--color-deep))`,
+            }}
+          />
+        ))}
+      </div>
       <div aria-hidden className="absolute inset-x-0 top-[38%] -z-10 select-none overflow-hidden text-center">
-        <span key={active.slug} className="display inline-block whitespace-nowrap text-[clamp(6rem,22vw,22rem)] text-transparent opacity-40 [-webkit-text-stroke:1px_rgb(var(--accent-rgb)/0.5)] motion-safe:animate-[fadeIn_0.8s_ease]">
+        <span key={active.slug} className="display inline-block whitespace-nowrap text-[clamp(6rem,22vw,22rem)] text-transparent opacity-40 [-webkit-text-stroke:1px_rgb(var(--accent-rgb)/0.5)] motion-safe:swap-in">
           {t(`products.${active.slug}.name`)}
         </span>
       </div>
@@ -106,7 +116,7 @@ export function Collection({ index, onChange }: Props) {
             className="absolute left-1/2 top-0 flex h-full items-center"
             style={{
               transform: `translateX(${-(index + 0.5) * slideW + dragX}px)`,
-              transition: dragX !== 0 ? 'none' : 'transform 0.9s var(--ease-out-expo)',
+              transition: dragX !== 0 ? 'none' : 'transform 1.1s var(--ease-smooth)',
             }}
           >
             {products.map((p, i) => {
@@ -126,7 +136,7 @@ export function Collection({ index, onChange }: Props) {
                     type="button"
                     tabIndex={-1}
                     onClick={() => { if (!moved.current) go(i); }}
-                    className="block transition-[transform,opacity,filter] duration-700 ease-out-expo"
+                    className="block transition-[transform,opacity,filter] duration-[1100ms] ease-smooth"
                     style={{
                       transform: `scale(${isActive ? 1.3 : d === 1 ? 0.9 : 0.78}) translateY(${isActive ? '-2%' : '6%'})`,
                       opacity: isActive ? 1 : d === 1 ? 0.6 : d === 2 ? 0.35 : 0.15,
@@ -144,7 +154,7 @@ export function Collection({ index, onChange }: Props) {
         </div>
 
         <div className="shell relative mt-4 grid items-center gap-8 md:grid-cols-[1fr_auto]">
-          <div aria-live="polite" className="min-h-[120px]">
+          <div aria-live="polite" key={active.slug} className="min-h-[120px] motion-safe:swap-in">
             <p className="eyebrow !text-[color:var(--accent)] transition-colors">
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {t(`families.${active.family}`)}
             </p>
@@ -186,7 +196,7 @@ export function Collection({ index, onChange }: Props) {
                   aria-pressed={i === index}
                   className="group flex min-h-11 min-w-11 flex-col items-center justify-end gap-2 px-1"
                 >
-                  <span className="h-1 w-8 transition-all duration-500 md:w-12" style={{ background: i === index ? p.accent : 'rgb(201 209 219 / 0.2)' }} />
+                  <span className="h-1 w-8 transition-[background-color] duration-700 ease-smooth md:w-12" style={{ background: i === index ? p.accent : 'rgb(201 209 219 / 0.2)' }} />
                 </button>
               </li>
             ))}

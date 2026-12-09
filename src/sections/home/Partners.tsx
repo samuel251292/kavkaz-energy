@@ -26,7 +26,7 @@ export function Partners() {
               <li key={c} data-reveal className="group flex items-center gap-5 border-t border-line py-5 last:border-b">
                 <span className="w-8 font-alt text-sm font-bold tracking-[0.2em] text-muted">{String(i + 1).padStart(2, '0')}</span>
                 <Icon aria-hidden strokeWidth={1.4} className="size-6 text-gold" />
-                <span className="display text-[clamp(1.6rem,3vw,2.4rem)] transition-transform duration-500 ease-out-expo group-hover:translate-x-2">{c}</span>
+                <span className="display text-[clamp(1.6rem,3vw,2.4rem)] transition-transform duration-500 ease-smooth group-hover:translate-x-2">{c}</span>
               </li>
             );
           })}

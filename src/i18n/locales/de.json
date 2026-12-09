@@ -1,0 +1,613 @@
+{
+  "meta": {
+    "home": {
+      "title": "KAVKAZ ENERGY — Power is Earned.",
+      "description": "Ein Premium Energy Drink, inspiriert vom Kaukasus und Dagestan. Geboren in den Bergen. Gemacht für die Welt."
+    },
+    "collection": {
+      "title": "Energy Collection — KAVKAZ ENERGY",
+      "description": "Elf Sorten, ein Anspruch. Entdecke die KAVKAZ ENERGY Collection."
+    },
+    "story": {
+      "title": "Unsere Geschichte — KAVKAZ ENERGY",
+      "description": "Vision, Mission und Werte hinter KAVKAZ ENERGY."
+    },
+    "heritage": {
+      "title": "Herkunft — KAVKAZ ENERGY",
+      "description": "Der Kaukasus, Dagestan und die Kultur, die KAVKAZ ENERGY inspiriert."
+    },
+    "performance": {
+      "title": "Performance — KAVKAZ ENERGY",
+      "description": "Disziplin, Kampfsport und das Mindset hinter KAVKAZ ENERGY."
+    },
+    "partnerships": {
+      "title": "Partnerschaften — KAVKAZ ENERGY",
+      "description": "Handel, Fitnessstudios, Vereine und Vertriebspartnerschaften mit KAVKAZ ENERGY."
+    },
+    "contact": {
+      "title": "Kontakt — KAVKAZ ENERGY",
+      "description": "Allgemeine, geschäftliche und Presseanfragen."
+    },
+    "shop": {
+      "title": "Shop — KAVKAZ ENERGY",
+      "description": "Der KAVKAZ ENERGY Onlineshop kommt bald."
+    },
+    "imprint": {
+      "title": "Impressum — KAVKAZ ENERGY",
+      "description": "Impressum."
+    },
+    "privacy": {
+      "title": "Datenschutz — KAVKAZ ENERGY",
+      "description": "Wie wir mit deinen Daten umgehen."
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden — KAVKAZ ENERGY",
+      "description": "Diese Seite existiert nicht."
+    }
+  },
+  "nav": {
+    "home": "Start",
+    "collection": "Energy Collection",
+    "story": "Unsere Geschichte",
+    "heritage": "Herkunft",
+    "performance": "Performance",
+    "partnerships": "Partner",
+    "contact": "Kontakt",
+    "shop": "Shop",
+    "comingSoon": "Bald verfügbar",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "main": "Hauptnavigation",
+    "skip": "Zum Inhalt springen",
+    "language": "Sprache",
+    "home_aria": "KAVKAZ ENERGY — Startseite"
+  },
+  "common": {
+    "explore": "Entdecken",
+    "learnMore": "Mehr erfahren",
+    "viewDetails": "Details ansehen",
+    "backToTop": "Nach oben",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "comingSoon": "Bald verfügbar",
+    "toBeConfirmed": "Wird noch bestätigt",
+    "all": "Alle",
+    "of": "von",
+    "scroll": "Scrollen",
+    "edition": "Edition",
+    "ageNotice": "Energy Drinks sind für Erwachsene bestimmt. Erhöhter Koffeingehalt. Für Kinder, Schwangere und Stillende nicht empfohlen."
+  },
+  "hero": {
+    "eyebrow": "Premium Energy Drink",
+    "line1": "Power",
+    "line2": "is earned.",
+    "sub": "Geboren in den Bergen. Gemacht für die Welt.",
+    "ctaPrimary": "Sorten entdecken",
+    "ctaSecondary": "Unsere Geschichte",
+    "pillars": [
+      "Herkunft",
+      "Disziplin",
+      "Exzellenz"
+    ],
+    "canAlt": "KAVKAZ ENERGY Original Edition Dose"
+  },
+  "manifesto": {
+    "eyebrow": "Manifest",
+    "words": [
+      "Stärke.",
+      "Ehre.",
+      "Disziplin."
+    ],
+    "body": "KAVKAZ wird nicht verschenkt. Es wird verdient — auf der Matte, am Berg, in den frühen Stunden, wenn niemand zusieht. Wir schöpfen aus dem Geist des Kaukasus: Respekt vor Tradition, Treue zu den eigenen Leuten und der Wille, weiter zu steigen.",
+    "values": [
+      "Stärke",
+      "Ehre",
+      "Disziplin",
+      "Ausdauer",
+      "Exzellenz",
+      "Freiheit"
+    ]
+  },
+  "collection": {
+    "eyebrow": "Die Energy Collection",
+    "title": "Elf Sorten. Ein Anspruch.",
+    "sub": "Jede Edition trägt dasselbe Zeichen und dieselbe Haltung — mit eigenem Charakter.",
+    "carouselLabel": "Sorten-Karussell",
+    "slideLabel": "{{index}} von {{total}}: {{name}}",
+    "hint": "Ziehen, wischen oder Pfeiltasten nutzen",
+    "viewAll": "Gesamte Collection ansehen",
+    "discover": "{{name}} entdecken"
+  },
+  "experience": {
+    "eyebrow": "Produkterlebnis",
+    "title": "Genauer hinsehen.",
+    "selected": "Gewählte Edition",
+    "steps": [
+      {
+        "title": "Die Front",
+        "body": "Vorne und zentral: der KAVKAZ Adler über dem Bergkamm — das Zeichen der Berge, auf jeder Edition unverändert."
+      },
+      {
+        "title": "Die Details",
+        "body": "Silberne Typografie, ein Bergkamm, der sich über die Dose zieht, und die Markenzeile POWER IS EARNED. im Zentrum."
+      },
+      {
+        "title": "Material & Design",
+        "body": "Jede Edition teilt dieselbe Architektur und eine eigene Farbe — so wirkt die Collection als Familie, im Regal wie im Kühlschrank."
+      },
+      {
+        "title": "Geschmacksprofil",
+        "body": "Vom klaren Original bis zum kräuterigen Tarchun: Jede Edition trägt den Namen des Geschmacks, für den sie steht."
+      },
+      {
+        "title": "Produktinformationen",
+        "body": "Zutaten, Nährwerte und Dosengröße veröffentlichen wir hier, sobald sie bestätigt sind."
+      }
+    ],
+    "note": "Die Bilder zeigen die offiziellen Dosendesigns. Es wird keine 3D-Rotation simuliert."
+  },
+  "heritage": {
+    "eyebrow": "Kaukasisches Erbe",
+    "title": "The spirit of the Caucasus.",
+    "lead": "Zwischen zwei Meeren erheben sich die Gipfel des Kaukasus. In Dagestan — dem Land der Berge — war Stärke nie ein Slogan. Sie war eine Lebensweise.",
+    "points": [
+      {
+        "title": "Berge",
+        "body": "Grate über 4.000 Meter, in den Fels gebaute Dörfer, Luft, die Respekt verlangt."
+      },
+      {
+        "title": "Dagestan",
+        "body": "Dutzende Völker und Sprachen, verbunden durch Gastfreundschaft und Ehre."
+      },
+      {
+        "title": "Tradition",
+        "body": "Handwerk, Ringen und Familienwerte, weitergegeben von Generation zu Generation."
+      },
+      {
+        "title": "Gemeinschaft",
+        "body": "Niemand steigt allein. Deine Leute sind deine Stärke."
+      },
+      {
+        "title": "Natur & Freiheit",
+        "body": "Weite Täler, wilde Flüsse und die Freiheit des offenen Grats."
+      }
+    ],
+    "cta": "Unsere Herkunft entdecken",
+    "imageAlt": "Schneebedeckte Gipfel des Kaukasus in der Dämmerung mit einem fliegenden Adler"
+  },
+  "performance": {
+    "eyebrow": "Performance & Mindset",
+    "title": "Built by discipline.",
+    "lead": "Talent öffnet die Tür. Disziplin hält dich im Raum. KAVKAZ steht für die Arbeit, die passiert, bevor jemand applaudiert.",
+    "areas": [
+      {
+        "title": "Kampfsport",
+        "body": "Ringen und Kampfkunst sind fest in der kaukasischen Kultur verwurzelt — Technik, Respekt, Kontrolle."
+      },
+      {
+        "title": "Fitness",
+        "body": "Training als tägliche Verpflichtung, nicht als Phase."
+      },
+      {
+        "title": "Disziplin",
+        "body": "Da sein, wenn die Motivation weg ist."
+      },
+      {
+        "title": "Mentalität",
+        "body": "Ruhe unter Druck. Fokus im Chaos."
+      },
+      {
+        "title": "Ausdauer",
+        "body": "Die letzte Runde. Die letzte Wiederholung. Der letzte Meter zum Gipfel."
+      }
+    ],
+    "cta": "Performance entdecken",
+    "imageAlt": "Athlet in Boxhaltung in dramatischem Licht"
+  },
+  "featured": {
+    "eyebrow": "Featured Edition",
+    "title": "Rooted in heritage.",
+    "name": "Tarchun Edition",
+    "native": "ТАРХУН",
+    "body": "Estragon — Tarchun — ist seit Generationen ein geliebter Geschmack im ganzen Kaukasus. Die Tarchun Edition trägt diesen Geschmack von Zuhause in Smaragdgrün, unter dem unveränderten KAVKAZ Zeichen.",
+    "tags": [
+      "Estragon",
+      "Eiskalt",
+      "Smaragdgrün"
+    ],
+    "cta": "Tarchun entdecken"
+  },
+  "film": {
+    "eyebrow": "Markenfilm",
+    "title": "Power is earned.",
+    "play": "Film abspielen",
+    "pause": "Film pausieren",
+    "mute": "Ton aus",
+    "unmute": "Ton an",
+    "pending": "Der KAVKAZ Markenfilm ist in Produktion.",
+    "posterAlt": "KAVKAZ Original Dose zwischen Eis vor Bergkulisse"
+  },
+  "partners": {
+    "eyebrow": "Partnerschaften",
+    "title": "Bring KAVKAZ in dein Regal.",
+    "lead": "Wir bauen ein Netzwerk aus Partnern auf, die unsere Ansprüche teilen — vom lokalen Gym bis zum internationalen Distributor.",
+    "channels": [
+      "Supermärkte",
+      "Tankstellen",
+      "Fitnessstudios",
+      "Kampfsportvereine",
+      "Restaurants & Cafés",
+      "Getränkehändler",
+      "Internationale Distributoren"
+    ],
+    "cta": "Partner werden"
+  },
+  "newsletter": {
+    "eyebrow": "Newsletter",
+    "title": "Join the KAVKAZ movement.",
+    "sub": "Launches, neue Editionen und Events — als Erste:r.",
+    "label": "E-Mail-Adresse",
+    "placeholder": "deine@email.de",
+    "consent": "Ich möchte den KAVKAZ ENERGY Newsletter erhalten. Abmeldung jederzeit möglich. Mehr in der <privacy>Datenschutzerklärung</privacy>.",
+    "submit": "Anmelden"
+  },
+  "forms": {
+    "required": "Pflichtfeld",
+    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "consentRequired": "Bitte bestätige deine Einwilligung.",
+    "fieldRequired": "Dieses Feld ist erforderlich.",
+    "sending": "Wird gesendet…",
+    "success": "Danke. Wir haben deine Nachricht erhalten.",
+    "newsletterSuccess": "Fast geschafft — bitte bestätige deine Anmeldung in der E-Mail, die wir dir gerade geschickt haben.",
+    "notConfigured": "Dieses Formular ist noch nicht mit einem Server verbunden, daher wurde nichts gesendet. Bitte versuche es erneut, sobald die Website live ist.",
+    "error": "Etwas ist schiefgelaufen. Bitte versuche es später erneut.",
+    "name": "Name",
+    "email": "E-Mail",
+    "company": "Unternehmen",
+    "country": "Land",
+    "phone": "Telefon (optional)",
+    "message": "Nachricht",
+    "topic": "Thema",
+    "privacyConsent": "Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. Siehe <privacy>Datenschutzerklärung</privacy>.",
+    "send": "Nachricht senden"
+  },
+  "footer": {
+    "tagline": "Geboren in den Bergen. Gemacht für die Welt.",
+    "navigation": "Navigation",
+    "products": "Produkte",
+    "legal": "Rechtliches",
+    "contact": "Kontakt",
+    "contactText": "Business-, Presse- und allgemeine Anfragen",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "cookies": "Cookie-Einstellungen",
+    "social": "Folge uns",
+    "socialPending": "Social-Media-Kanäle starten bald",
+    "rights": "Alle Rechte vorbehalten."
+  },
+  "cookie": {
+    "title": "Cookie-Einstellungen",
+    "body": "Diese Website verwendet keine Tracking- oder Marketing-Cookies. Wir speichern lediglich deine Sprachauswahl lokal in deinem Browser.",
+    "necessary": "Unbedingt erforderlich",
+    "necessaryBody": "Sprachauswahl (localStorage). Immer aktiv.",
+    "analytics": "Analyse",
+    "analyticsBody": "Nicht im Einsatz.",
+    "close": "Schließen",
+    "save": "Speichern"
+  },
+  "families": {
+    "classic": "Klassisch",
+    "fruit": "Frucht",
+    "fresh": "Frisch",
+    "heritage": "Heritage"
+  },
+  "products": {
+    "original": {
+      "name": "Original",
+      "short": "Die Signatur. Klar, kraftvoll, kompromisslos.",
+      "description": "Die Edition, mit der alles begann. Mattschwarz, silberner Adler — der pure KAVKAZ Charakter.",
+      "profile": [
+        "Klassische Energy",
+        "Spritzig",
+        "Kraftvoll"
+      ]
+    },
+    "zero-sugar": {
+      "name": "Zero Sugar",
+      "short": "Voller Charakter, null Zucker.",
+      "description": "Gebürstet-silberne Dose, gleiche Haltung. Der KAVKAZ Charakter ohne Zucker.",
+      "profile": [
+        "Klassische Energy",
+        "Zuckerfrei",
+        "Leicht"
+      ]
+    },
+    "ice": {
+      "name": "Ice",
+      "short": "Gletscherkalt und elektrisierend.",
+      "description": "Inspiriert vom Gletschereis der hohen Grate — eine kühle Edition in Electric Blue.",
+      "profile": [
+        "Kühl",
+        "Frisch",
+        "Spritzig"
+      ]
+    },
+    "pomegranate": {
+      "name": "Granatapfel",
+      "short": "Tiefrot, herb und vollmundig.",
+      "description": "Der Granatapfel — ein Symbol des Kaukasus — in einer tiefen Rubin-Edition.",
+      "profile": [
+        "Herb",
+        "Fruchtig",
+        "Vollmundig"
+      ]
+    },
+    "wild-berry": {
+      "name": "Waldbeere",
+      "short": "Dunkle Beeren vom Waldrand.",
+      "description": "Eine violette Edition rund um den Geschmack wilder Waldbeeren.",
+      "profile": [
+        "Beere",
+        "Süß-herb",
+        "Dunkel"
+      ]
+    },
+    "lemon-mint": {
+      "name": "Zitrone & Minze",
+      "short": "Helle Zitrus, kühle Minze.",
+      "description": "Spritzige Zitrone trifft frische Minze — die erfrischendste Edition der Collection.",
+      "profile": [
+        "Zitrus",
+        "Minze",
+        "Erfrischend"
+      ]
+    },
+    "black-cherry": {
+      "name": "Schwarzkirsche",
+      "short": "Dunkle Kirsche, voller Körper.",
+      "description": "Eine tief kirschrote Edition mit dem intensiven Charakter dunkler Kirschen.",
+      "profile": [
+        "Kirsche",
+        "Vollmundig",
+        "Dunkle Frucht"
+      ]
+    },
+    "mango-passion-fruit": {
+      "name": "Mango & Maracuja",
+      "short": "Golden, tropisch, lebendig.",
+      "description": "Reife Mango und Maracuja in einer leuchtenden Bernstein-Edition.",
+      "profile": [
+        "Tropisch",
+        "Saftig",
+        "Süß"
+      ]
+    },
+    "caucasus-herbs": {
+      "name": "Kaukasus-Kräuter",
+      "short": "Bergkräuter, grün und aromatisch.",
+      "description": "Inspiriert von den Kräutern kaukasischer Bergwiesen — aromatisch und grün.",
+      "profile": [
+        "Kräuter",
+        "Aromatisch",
+        "Grün"
+      ]
+    },
+    "peach": {
+      "name": "Pfirsich",
+      "short": "Weicher, sonnengereifter Pfirsich.",
+      "description": "Eine warme Korall-Edition rund um sonnengereiften Pfirsich.",
+      "profile": [
+        "Pfirsich",
+        "Weich",
+        "Fruchtig"
+      ]
+    },
+    "tarchun": {
+      "name": "Tarchun",
+      "native": "ТАРХУН",
+      "short": "Der Geschmack von Zuhause — Estragon.",
+      "description": "Estragon, seit Generationen im ganzen Kaukasus geliebt — in Smaragdgrün.",
+      "profile": [
+        "Estragon",
+        "Kräuterig",
+        "Süß"
+      ]
+    }
+  },
+  "pages": {
+    "collection": {
+      "eyebrow": "Energy Collection",
+      "title": "Wähle deine Edition.",
+      "lead": "Elf Sorten, ein Zeichen. Filtere nach Charakter und finde deine Edition.",
+      "filterLabel": "Nach Geschmacksrichtung filtern",
+      "count": "{{count}} Editionen",
+      "empty": "Keine Editionen in dieser Kategorie."
+    },
+    "product": {
+      "back": "Alle Editionen",
+      "profile": "Geschmacksprofil",
+      "info": "Produktinformationen",
+      "canSize": "Dosengröße",
+      "ingredients": "Zutaten",
+      "nutrition": "Nährwerte",
+      "availability": "Verfügbarkeit",
+      "infoNote": "Wir veröffentlichen Informationen erst, wenn sie offiziell bestätigt sind.",
+      "gallery": "Galerie",
+      "galleryAlt": "{{name}} als Teil der KAVKAZ ENERGY Collection",
+      "more": "Weitere Editionen",
+      "notifyCta": "Zum Launch benachrichtigen",
+      "notFound": "Diese Edition existiert nicht."
+    },
+    "story": {
+      "eyebrow": "Unsere Geschichte",
+      "title": "Power is earned.",
+      "lead": "KAVKAZ ENERGY entstand aus einer einfachen Überzeugung: Echte Stärke kommt daher, woher du kommst — und davon, was du bereit bist zu tun.",
+      "originTitle": "Ursprung",
+      "origin": "Die Idee wuchs zwischen den Gipfeln des Kaukasus und den Gyms einer neuen Generation — Menschen, die ihre Herkunft mit Stolz tragen und jeden Tag für mehr trainieren. Sie brauchten einen Drink, der ihre Sprache spricht.",
+      "visionTitle": "Vision",
+      "vision": "Die Energy-Marke zu werden, die kaukasisches Erbe mit der Weltbühne verbindet — ein Symbol für Disziplin, Ehre und Stärke.",
+      "missionTitle": "Mission",
+      "mission": "Produkte und Momente zu schaffen, die harte Arbeit belohnen. Keine Abkürzungen, keine leeren Versprechen — nur Standards, hinter denen wir stehen.",
+      "valuesTitle": "Unsere Werte",
+      "values": [
+        {
+          "title": "Stärke",
+          "body": "Körperlich und mental. Täglich aufgebaut."
+        },
+        {
+          "title": "Ehre",
+          "body": "Respekt vor Gegnern, Familie und Herkunft."
+        },
+        {
+          "title": "Disziplin",
+          "body": "Beständigkeit statt Motivation."
+        },
+        {
+          "title": "Ausdauer",
+          "body": "Bleiben, wenn andere gehen."
+        },
+        {
+          "title": "Exzellenz",
+          "body": "Gut ist nicht das Ziel."
+        },
+        {
+          "title": "Freiheit",
+          "body": "Der offene Grat, die offene Straße."
+        }
+      ],
+      "manifestoTitle": "Das Manifest",
+      "manifesto": [
+        "Wir warten nicht auf Kraft.",
+        "Wir verdienen sie.",
+        "In den dunklen Stunden vor dem Morgengrauen.",
+        "In der letzten Runde.",
+        "Am steilsten Stück des Aufstiegs.",
+        "Power is earned."
+      ]
+    },
+    "heritage": {
+      "eyebrow": "Herkunft",
+      "title": "Land der Berge.",
+      "lead": "Der Kaukasus erstreckt sich zwischen Schwarzem und Kaspischem Meer. Dagestan — wörtlich „Land der Berge“ — ist für uns sein Herz.",
+      "sections": [
+        {
+          "title": "Kaukasische Landschaften",
+          "body": "Gletscher, Schluchten und endlose Grate. Eine Landschaft, die Geduld belohnt und Hochmut bestraft — und die Menschen prägt, die in ihr leben."
+        },
+        {
+          "title": "Dagestan",
+          "body": "Mehr als dreißig Völker, viele Sprachen, ein gemeinsamer Kodex aus Gastfreundschaft und Ehre. Alte Festungen und Bergdörfer erzählen jahrhundertealte Geschichten."
+        },
+        {
+          "title": "Kulturelle Inspiration",
+          "body": "Ornamentik, Handwerk und die Geometrie traditioneller Muster inspirierten das Rautenzeichen unter unserem Logo."
+        },
+        {
+          "title": "Tradition trifft moderne Identität",
+          "body": "Wir stellen Herkunft nicht hinter Glas. Wir tragen sie — ins Gym, in die Stadt und in die Welt."
+        }
+      ]
+    },
+    "performance": {
+      "eyebrow": "Performance",
+      "title": "Jeden Tag verdient.",
+      "lead": "KAVKAZ ist für Menschen gemacht, die mit Ziel trainieren. Unser Fokus ist das Mindset — die Disziplin hinter jedem Ergebnis.",
+      "sections": [
+        {
+          "title": "Sport",
+          "body": "Ob im Gym, auf der Bahn oder am Berg: Leistung beginnt mit Hingabe."
+        },
+        {
+          "title": "Disziplin",
+          "body": "Routine schlägt Inspiration. Kleine Handlungen, täglich wiederholt, bauen große Ergebnisse."
+        },
+        {
+          "title": "Kampfsport",
+          "body": "Ringen, MMA und Boxen haben tiefe Wurzeln im Kaukasus. Wir respektieren das Handwerk und die Menschen, die ihm ihr Leben widmen."
+        },
+        {
+          "title": "Community",
+          "body": "Trainingspartner, Coaches, Vereine — die Menschen, die dich weiterbringen."
+        }
+      ],
+      "futureTitle": "Zukünftige Athletenkooperationen",
+      "future": "Wir bereiten ein Athletenprogramm vor. Partnerschaften verkünden wir hier, sobald sie offiziell sind — wir verwenden keine Namen oder Bilder von Athleten ohne Zustimmung.",
+      "futureCta": "Anfragen von Athleten & Vereinen"
+    },
+    "partnerships": {
+      "eyebrow": "Partnerschaften",
+      "title": "Wachse mit KAVKAZ.",
+      "lead": "Wir suchen Handels-, Gastronomie- und Vertriebspartner in Deutschland und international.",
+      "whyTitle": "Warum mit uns",
+      "why": [
+        {
+          "title": "Eigenständige Marke",
+          "body": "Eine Premium-Identität mit einer Geschichte, die deine Kund:innen sich merken."
+        },
+        {
+          "title": "Elf Editionen",
+          "body": "Ein volles Sortiment für jedes Regal und jeden Kühlschrank."
+        },
+        {
+          "title": "Community-Reichweite",
+          "body": "Starke Wurzeln im Sport und in kaukasischen Communities."
+        }
+      ],
+      "formTitle": "Vertriebsanfrage",
+      "formLead": "Erzähl uns von deinem Unternehmen. Wir melden uns bei dir.",
+      "channel": "Art des Unternehmens",
+      "volume": "Erwartete Monatsmenge (optional)",
+      "submit": "Anfrage senden"
+    },
+    "contact": {
+      "eyebrow": "Kontakt",
+      "title": "Sprich mit uns.",
+      "lead": "Fragen, Ideen, Presse oder Business — wähle ein Thema und schreib uns.",
+      "topics": {
+        "general": "Allgemeine Anfrage",
+        "business": "Business-Anfrage",
+        "press": "Presseanfrage"
+      },
+      "topicBodies": {
+        "general": "Fragen zu KAVKAZ ENERGY, unseren Editionen oder der Marke.",
+        "business": "Handel, Vertrieb, Events und Kooperationen.",
+        "press": "Interviews, Markenmaterial und Medienanfragen."
+      }
+    },
+    "shop": {
+      "eyebrow": "Shop",
+      "title": "Der Shop kommt bald.",
+      "lead": "Unser Onlineshop ist in Vorbereitung. Bis dahin können hier keine Produkte bestellt werden. Melde dich zum Newsletter an und erfahre als Erste:r, wenn er öffnet.",
+      "status": "Status: in Vorbereitung",
+      "browse": "Collection ansehen"
+    },
+    "imprint": {
+      "title": "Impressum",
+      "notice": "Die rechtlichen Angaben des Betreibers werden hier vor dem Livegang der Website ergänzt.",
+      "fields": [
+        "Firmenname und Rechtsform",
+        "Anschrift",
+        "Vertretungsberechtigte Personen",
+        "Kontakt (E-Mail, Telefon)",
+        "Handelsregister und Registernummer",
+        "Umsatzsteuer-Identifikationsnummer"
+      ]
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "notice": "Die vollständige Datenschutzerklärung wird hier vor dem Livegang der Website veröffentlicht.",
+      "summaryTitle": "Was diese Website derzeit tut",
+      "summary": [
+        "Es werden keine Tracking-, Analyse- oder Marketing-Cookies verwendet.",
+        "Schriften und Bilder werden von dieser Website ausgeliefert — keine Font-Dienste Dritter.",
+        "Deine Sprachauswahl wird lokal in deinem Browser gespeichert (localStorage).",
+        "Formulardaten werden erst übertragen, wenn ein Formular-Server angebunden ist."
+      ]
+    },
+    "notFound": {
+      "title": "In den Bergen verirrt.",
+      "lead": "Die gesuchte Seite existiert nicht.",
+      "cta": "Zur Startseite"
+    }
+  }
+}

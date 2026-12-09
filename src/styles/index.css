@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-kavkaz: #080f14;
+  --color-deep: #030609;
+  --color-electric: #0e5bff;
+  --color-silver: #c9d1db;
+  --color-gold: #d4a046;
+  --color-energy: #ffffff;
+  --color-line: rgb(201 209 219 / 0.14);
+  --color-muted: #8d98a6;
+
+  --font-display: 'Barlow Condensed', 'Roboto Condensed', 'Rajdhani', 'Arial Narrow', sans-serif;
+  --font-alt: 'Rajdhani', 'Barlow Condensed', 'Roboto Condensed', sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  /* Flavour accent — overwritten per product via inline style on sections */
+  --accent: #0e5bff;
+  --accent-rgb: 14 91 255;
+  --header-h: 76px;
+  --gutter: 1.25rem;
+  color-scheme: dark;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 2rem; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 3.5rem; }
+}
+
+html {
+  background: var(--color-deep);
+  color: var(--color-energy);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-kavkaz);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--color-gold); color: var(--color-deep); }
+
+/* ───────────────────────── Layout system ───────────────────────── */
+@utility shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* 4 / 8 / 12 column grid */
+@utility grid-cols-layout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1rem;
+  @media (min-width: 768px) { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 1.5rem; }
+  @media (min-width: 1024px) { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
+}
+
+/* ───────────────────────── Typography ───────────────────────── */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+}
+@utility eyebrow {
+  font-family: var(--font-alt);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.78rem;
+  color: var(--color-gold);
+}
+@utility metal-text {
+  background: linear-gradient(176deg, #ffffff 8%, #c9d1db 38%, #6f7a87 52%, #e9eef3 66%, #9aa5b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ───────────────────────── Focus & interaction ───────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--color-gold); color: var(--color-deep);
+  padding: 0.75rem 1rem; font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+/* film grain — adds texture so dark gradients don't band */
+.grain::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* edge fade for low-res editorial imagery */
+.fade-edges {
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 55%, transparent 100%);
+}
+
+/* Animated reveal starting states — only when motion is allowed and JS is running */
+.motion-ok [data-reveal] { opacity: 0; transform: translateY(28px); }
+.motion-ok [data-reveal='mask'] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-14px) rotate(0.5deg); }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes logoReveal {
+  from { opacity: 0; filter: blur(8px); transform: translateY(-6px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}

@@ -26,7 +26,7 @@ function PageTransition({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     scrollToTop(true);
     if (prefersReducedMotion() || !ref.current) return;
-    gsap.fromTo(ref.current, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out', clearProps: 'opacity' });
+    gsap.fromTo(ref.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.inOut', clearProps: 'opacity,transform' });
   }, [pathname]);
   useEffect(() => {
     const id = window.setTimeout(() => ScrollTrigger.refresh(), 400);

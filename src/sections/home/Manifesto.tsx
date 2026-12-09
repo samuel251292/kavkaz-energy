@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { gsap, prefersReducedMotion } from '../../lib/motion';
+import { gsap, prefersReducedMotion, EASE, SCRUB } from '../../lib/motion';
 
 export function Manifesto() {
   const { t } = useTranslation();
@@ -13,11 +13,11 @@ export function Manifesto() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('[data-word]').forEach((el) => {
         gsap.fromTo(el, { opacity: 0.08, xPercent: -4 }, {
-          opacity: 1, xPercent: 0, ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 45%', scrub: true },
+          opacity: 1, xPercent: 0, ease: 'sine.inOut',
+          scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 45%', scrub: SCRUB },
         });
       });
-      gsap.fromTo('[data-manifesto-body]', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '[data-manifesto-body]', start: 'top 85%', once: true } });
+      gsap.fromTo('[data-manifesto-body]', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, scrollTrigger: { trigger: '[data-manifesto-body]', start: 'top 85%', once: true } });
     }, ref);
     return () => ctx.revert();
   }, []);

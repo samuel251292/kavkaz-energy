@@ -28,7 +28,8 @@ export function Header() {
     lockScroll(open);
     if (!open) return;
     const menu = menuRef.current;
-    menu?.querySelector<HTMLElement>('a, button, select')?.focus();
+    // wait one frame so the menu is no longer inert/hidden before moving focus into it
+    const focusId = window.setTimeout(() => menu?.querySelector<HTMLElement>("a, button, select")?.focus({ preventScroll: true }), 50);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus(); }
       if (e.key === 'Tab' && menu) {
@@ -39,21 +40,22 @@ export function Header() {
       }
     };
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('keydown', onKey); lockScroll(false); };
+    return () => { window.clearTimeout(focusId); document.removeEventListener('keydown', onKey); lockScroll(false); };
   }, [open]);
 
   const solid = scrolled || open;
+  // header bar background + menu icon cross-fade use the shared smooth curve
 
   return (
     <>
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-700 ease-smooth ${
         solid ? 'border-b border-line bg-kavkaz/80 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'
       }`}
     >
       <div className="shell flex h-[var(--header-h)] items-center justify-between gap-6">
         <Link to="/" aria-label={t('nav.home_aria')} className="relative z-10 shrink-0">
-          <Logo alt="" eager className="w-[104px] motion-safe:animate-[logoReveal_1.6s_var(--ease-out-expo)_both] lg:w-[124px]" />
+          <Logo alt="" eager className="w-[104px] motion-safe:animate-[logoReveal_1.6s_var(--ease-smooth)_both] lg:w-[124px]" />
         </Link>
 
         <nav aria-label={t('nav.main')} className="hidden xl:block">
@@ -94,7 +96,8 @@ export function Header() {
             aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
             className="relative z-10 inline-flex size-12 items-center justify-center text-energy xl:hidden"
           >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
+            <Menu aria-hidden className={`absolute size-6 transition-[opacity,transform] duration-500 ease-smooth ${open ? 'rotate-90 scale-75 opacity-0' : 'rotate-0 scale-100 opacity-100'}`} />
+            <X aria-hidden className={`absolute size-6 transition-[opacity,transform] duration-500 ease-smooth ${open ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-75 opacity-0'}`} />
           </button>
         </div>
       </div>
@@ -104,14 +107,21 @@ export function Header() {
       <div
         id="mobile-menu"
         ref={menuRef}
-        hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 overflow-y-auto overscroll-contain bg-kavkaz xl:hidden"
+        inert={!open}
+        aria-hidden={!open}
+        className={`fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 overflow-y-auto overscroll-contain bg-kavkaz transition-[opacity,transform,visibility] duration-700 ease-smooth xl:hidden ${
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-3 opacity-0'
+        }`}
       >
         <div className="shell flex min-h-full flex-col pb-10 pt-6">
           <nav aria-label={t('nav.main')}>
             <ol className="border-t border-line">
               {NAV_ITEMS.map((item, i) => (
-                <li key={item.to} className="border-b border-line">
+                <li
+                  key={item.to}
+                  className={`border-b border-line transition-[opacity,transform] duration-700 ease-smooth ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+                  style={{ transitionDelay: open ? `${120 + i * 60}ms` : '0ms' }}
+                >
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { products, accentStyle } from '../../data/products';
 import { CanImage } from '../../components/CanImage';
-import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion';
+import { gsap, ScrollTrigger, prefersReducedMotion, SCRUB } from '../../lib/motion';
 
 /** Sticky storytelling: the selected can stays pinned (CSS sticky, no scroll hijack) while the copy changes. */
 export function ProductExperience({ index }: { index: number }) {
@@ -20,8 +20,8 @@ export function ProductExperience({ index }: { index: number }) {
       });
       if (!prefersReducedMotion()) {
         gsap.fromTo('[data-exp-can]', { scale: 0.86, rotate: -4 }, {
-          scale: 1.06, rotate: 3, ease: 'none',
-          scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true },
+          scale: 1.06, rotate: 3, ease: 'sine.inOut',
+          scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: SCRUB },
         });
       }
     }, ref);
@@ -34,12 +34,12 @@ export function ProductExperience({ index }: { index: number }) {
         {/* sticky product */}
         <div className="col-span-4 md:col-span-8 lg:col-span-6 max-lg:sticky max-lg:top-[var(--header-h)] max-lg:z-10 max-lg:bg-kavkaz/90 max-lg:backdrop-blur-md">
           <div className="lg:sticky lg:top-0 flex h-[34svh] items-center justify-center lg:h-svh">
-            <div aria-hidden className="absolute size-[min(70vw,520px)] rounded-full blur-[100px] transition-[background] duration-700"
+            <div aria-hidden className="absolute size-[min(70vw,520px)] rounded-full blur-[100px] transition-[background] duration-1000"
               style={{ background: `rgb(${p.accentRgb} / 0.22)` }} />
             <div aria-hidden className="absolute size-[min(60vw,440px)] rounded-full border border-silver/10" />
             <div aria-hidden className="absolute size-[min(75vw,560px)] rounded-full border border-dashed border-silver/[0.07]" />
             <div data-exp-can className="relative">
-              <CanImage key={p.slug} slug={p.slug} alt={t(`products.${p.slug}.name`)} className="w-[min(22vw,76px)] motion-safe:animate-[fadeIn_0.6s_ease] lg:w-[min(13vw,190px)] drop-shadow-[0_40px_60px_rgba(0,0,0,0.65)]" />
+              <CanImage key={p.slug} slug={p.slug} alt={t(`products.${p.slug}.name`)} className="w-[min(22vw,76px)] motion-safe:swap-in lg:w-[min(13vw,190px)] drop-shadow-[0_40px_60px_rgba(0,0,0,0.65)]" />
             </div>
             <ol aria-hidden className="absolute bottom-6 left-0 hidden gap-2 lg:flex">
               {steps.map((_, i) => (

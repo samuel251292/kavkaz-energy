@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion';
+import { gsap, ScrollTrigger, prefersReducedMotion, EASE, SCRUB } from '../lib/motion';
 
 /**
  * Scroll-triggered reveals for every [data-reveal] element inside the returned ref.
@@ -17,17 +17,17 @@ export function useReveal<T extends HTMLElement = HTMLElement>(deps: unknown[] =
       ScrollTrigger.batch(fades, {
         start: 'top 88%',
         once: true,
-        onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.09, overwrite: true }),
+        onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.1, overwrite: true }),
       });
       gsap.utils.toArray<HTMLElement>('[data-reveal="mask"]', root).forEach((el) => {
-        gsap.to(el, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+        gsap.to(el, { clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: EASE, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
       });
       const small = window.matchMedia('(max-width: 767px)').matches;
       gsap.utils.toArray<HTMLElement>('[data-parallax]', root).forEach((el) => {
         const speed = parseFloat(el.dataset.parallax || '0.2') * (small ? 0.4 : 1);
         gsap.fromTo(el, { yPercent: -speed * 50 }, {
           yPercent: speed * 50, ease: 'none',
-          scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: true },
+          scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: SCRUB },
         });
       });
     }, root);

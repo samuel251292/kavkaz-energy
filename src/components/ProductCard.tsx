@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden bg-[linear-gradient(180deg,transparent,var(--accent-deep))]">
         <div aria-hidden className="absolute bottom-0 h-1/2 w-3/4 rounded-full opacity-40 blur-3xl transition-opacity duration-700 group-hover:opacity-80 group-focus-visible:opacity-80" style={{ background: product.accent }} />
-        <CanImage slug={product.slug} alt={name} className="relative mb-[-4%] w-[42%] transition-transform duration-700 ease-out-expo group-hover:-translate-y-3 group-hover:rotate-[-2deg] drop-shadow-[0_30px_30px_rgba(0,0,0,0.6)]" />
+        <CanImage slug={product.slug} alt={name} className="relative mb-[-4%] w-[42%] transition-transform duration-700 ease-smooth group-hover:-translate-y-3 group-hover:rotate-[-2deg] drop-shadow-[0_30px_30px_rgba(0,0,0,0.6)]" />
       </div>
       <div className="flex items-start justify-between gap-4 pt-5">
         <div>
@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         <ArrowUpRight aria-hidden className="mt-1 size-6 shrink-0 text-silver/50 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-gold" />
       </div>
-      <span aria-hidden className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-700 ease-out-expo group-hover:scale-x-100 group-focus-visible:scale-x-100" style={{ background: product.accent }} />
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-700 ease-smooth group-hover:scale-x-100 group-focus-visible:scale-x-100" style={{ background: product.accent }} />
     </Link>
   );
 }

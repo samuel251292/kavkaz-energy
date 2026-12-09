@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 type Variant = 'primary' | 'outline' | 'ghost';
 const base =
-  'group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-6 font-alt text-[0.95rem] font-bold uppercase tracking-[0.14em] transition-[color,background-color,border-color,transform] duration-300 ease-out-expo active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50';
+  'group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-6 font-alt text-[0.95rem] font-bold uppercase tracking-[0.14em] transition-[color,background-color,border-color,transform] duration-500 ease-smooth active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50';
 const variants: Record<Variant, string> = {
   primary: 'bg-gold text-deep hover:bg-[#e6b862] [clip-path:polygon(0_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%)]',
   outline: 'border border-silver/35 text-energy hover:border-gold hover:text-gold',
@@ -20,7 +20,7 @@ export function Button(props: Props) {
   const inner = (
     <>
       <span>{children}</span>
-      {arrow && <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />}
+      {arrow && <ArrowRight aria-hidden className="size-4 transition-transform duration-500 group-hover:translate-x-1" />}
     </>
   );
   if ('to' in props && props.to) return <Link to={props.to} className={cls}>{inner}</Link>;

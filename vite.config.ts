@@ -1,4 +1,4 @@
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -25,6 +25,11 @@ function seoFiles(): Plugin {
       // GitHub Pages SPA fallback: unknown paths serve the app, which then routes client-side
       const dir = options.dir ?? 'dist';
       copyFileSync(`${dir}/index.html`, `${dir}/404.html`);
+      // one index.html per known route so static hosts answer with HTTP 200 (better for SEO)
+      for (const r of ROUTES.filter((r) => r !== '/')) {
+        mkdirSync(`${dir}${r}`, { recursive: true });
+        copyFileSync(`${dir}/index.html`, `${dir}${r}/index.html`);
+      }
     },
     transformIndexHtml(html) {
       return html.replaceAll('%SITE_URL%', SITE_URL);

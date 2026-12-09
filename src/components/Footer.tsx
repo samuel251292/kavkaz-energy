@@ -6,6 +6,7 @@ import { products } from '../data/products';
 import { NewsletterForm } from './NewsletterForm';
 import { LanguageSelect } from './LanguageSelect';
 import { openCookieSettings } from './CookieDialog';
+import { asset } from '../lib/asset';
 
 const linkCls = 'inline-flex min-h-11 items-center text-[0.95rem] text-silver/75 transition-colors hover:text-gold lg:min-h-9';
 
@@ -14,7 +15,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden border-t border-line bg-deep">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-[url('/images/mountains-left.webp')] bg-cover bg-bottom opacity-[0.12] [mask-image:linear-gradient(to_top,#000,transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-cover bg-bottom opacity-[0.12] [mask-image:linear-gradient(to_top,#000,transparent)]" style={{ backgroundImage: `url(${asset('/images/mountains-left.webp')})` }} />
       <div className="shell relative py-16 lg:py-24">
         <div className="grid-cols-layout gap-y-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-3">

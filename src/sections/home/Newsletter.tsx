@@ -2,13 +2,14 @@ import { useTranslation } from 'react-i18next';
 import { NewsletterForm } from '../../components/NewsletterForm';
 import { Eyebrow } from '../../components/Eyebrow';
 import { useReveal } from '../../hooks/useReveal';
+import { asset } from '../../lib/asset';
 
 export function NewsletterSection() {
   const { t } = useTranslation();
   const ref = useReveal<HTMLElement>();
   return (
     <section ref={ref} aria-labelledby="nl-title" className="relative isolate overflow-hidden border-t border-line bg-deep py-28 lg:py-36">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[url('/images/mountains-right.webp')] bg-cover bg-center opacity-[0.18] [mask-image:linear-gradient(to_bottom,transparent,#000_40%,transparent)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center opacity-[0.18] [mask-image:linear-gradient(to_bottom,transparent,#000_40%,transparent)]" style={{ backgroundImage: `url(${asset('/images/mountains-right.webp')})` }} />
       <div className="shell grid-cols-layout gap-y-10">
         <div className="col-span-4 md:col-span-8 lg:col-span-6">
           <Eyebrow>{t('newsletter.eyebrow')}</Eyebrow>

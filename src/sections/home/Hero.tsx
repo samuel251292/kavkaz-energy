@@ -23,7 +23,8 @@ export function Hero() {
       const strength = isLowPower() ? 0.5 : 1;
       const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: SCRUB };
       gsap.to('[data-hero="bg"]', { yPercent: 14 * strength, scale: 1.08, ease: 'sine.inOut', scrollTrigger: st });
-      gsap.to('[data-hero="mist"]', { yPercent: -30 * strength, ease: 'sine.inOut', scrollTrigger: st });
+      // the bottom fade stays anchored (never moved) so no bright strip opens up below the hero
+      gsap.fromTo('[data-hero="mist"]', { opacity: 0.85 }, { opacity: 1, ease: 'sine.inOut', scrollTrigger: st });
       gsap.to('[data-hero="can-wrap"]', { yPercent: -18 * strength, ease: 'sine.inOut', scrollTrigger: st });
       gsap.to('[data-hero="copy"]', { yPercent: 22 * strength, opacity: 0.2, ease: 'sine.inOut', scrollTrigger: st });
     }, root);
@@ -44,7 +45,7 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_72%_55%,rgb(14_91_255/0.16),transparent_70%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-deep)_0%,rgb(3_6_9/0.82)_32%,rgb(3_6_9/0.15)_70%,rgb(3_6_9/0.4)_100%)] max-lg:bg-[linear-gradient(180deg,rgb(3_6_9/0.6)_0%,rgb(3_6_9/0.25)_40%,var(--color-deep)_100%)]" />
-        <div data-hero="mist" className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,var(--color-kavkaz),transparent)]" />
+        <div data-hero="mist" className="absolute inset-x-0 -bottom-px h-[55%] bg-[linear-gradient(to_top,var(--color-kavkaz)_0%,var(--color-kavkaz)_12%,rgb(8_15_20/0.6)_45%,transparent_100%)]" />
       </div>
 
       <div className="shell grid-cols-layout relative min-h-[100svh] items-center gap-y-6 pb-24 pt-[calc(var(--header-h)+2rem)] lg:pb-16">

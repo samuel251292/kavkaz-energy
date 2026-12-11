@@ -25,8 +25,15 @@ export function useReveal<T extends HTMLElement = HTMLElement>(deps: unknown[] =
       const small = window.matchMedia('(max-width: 767px)').matches;
       gsap.utils.toArray<HTMLElement>('[data-parallax]', root).forEach((el) => {
         const speed = parseFloat(el.dataset.parallax || '0.2') * (small ? 0.4 : 1);
-        gsap.fromTo(el, { yPercent: -speed * 50 }, {
-          yPercent: speed * 50, ease: 'none',
+        // Image layers are taller than their frame (negative inset). Never move them further than
+        // that overhang, otherwise an empty strip opens at the frame's edge.
+        const frame = el.parentElement;
+        const overhang = frame ? (el.offsetHeight - frame.offsetHeight) / 2 : 0;
+        let range = Math.abs(speed) * 50;
+        if (overhang > 0) range = Math.min(range, (overhang / el.offsetHeight) * 100 * 0.95);
+        const dir = Math.sign(speed) || 1;
+        gsap.fromTo(el, { yPercent: -range * dir }, {
+          yPercent: range * dir, ease: 'none',
           scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: SCRUB },
         });
       });

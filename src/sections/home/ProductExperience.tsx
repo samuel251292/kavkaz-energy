@@ -43,7 +43,7 @@ export function ProductExperience({ index }: { index: number }) {
             </div>
             <ol aria-hidden className="absolute bottom-6 left-0 hidden gap-2 lg:flex">
               {steps.map((_, i) => (
-                <li key={i} className="h-px w-10 transition-colors duration-500" style={{ background: i === step ? p.accent : 'rgb(201 209 219 / 0.2)' }} />
+                <li key={i} className="h-px w-10 transition-colors duration-500" style={{ background: i === step ? p.accent : 'var(--color-line)' }} />
               ))}
             </ol>
           </div>
@@ -52,16 +52,16 @@ export function ProductExperience({ index }: { index: number }) {
         {/* scrolling copy */}
         <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-8">
           <div className="pb-10 pt-16 lg:flex lg:min-h-[60svh] lg:flex-col lg:justify-end lg:pt-0">
-            <p className="eyebrow flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />{t('experience.eyebrow')}</p>
+            <p className="eyebrow flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-primary" />{t('experience.eyebrow')}</p>
             <h2 id="exp-title" className="display mt-5 text-[clamp(3rem,7vw,6rem)]">{t('experience.title')}</h2>
             <p className="mt-4 text-sm text-silver/70">
-              {t('experience.selected')}: <strong className="text-energy" style={{ color: p.accent }}>{t(`products.${p.slug}.name`)}</strong>
+              {t('experience.selected')}: <strong className="text-ice" style={{ color: p.accent }}>{t(`products.${p.slug}.name`)}</strong>
             </p>
           </div>
           <ol>
             {steps.map((s, i) => (
               <li key={i} data-step className="flex min-h-[48svh] flex-col justify-center border-t border-line py-12 lg:min-h-[70svh]">
-                <span className={`font-alt text-sm font-bold tracking-[0.25em] transition-colors duration-500 ${i === step ? 'text-gold' : 'text-muted'}`}>
+                <span className={`font-alt text-sm font-bold tracking-[0.25em] transition-colors duration-500 ${i === step ? 'text-primary' : 'text-muted'}`}>
                   {String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
                 </span>
                 <h3 className={`display mt-4 text-[clamp(2.2rem,4.5vw,3.8rem)] transition-opacity duration-500 ${i === step ? 'opacity-100' : 'opacity-40'}`}>{s.title}</h3>

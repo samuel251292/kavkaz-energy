@@ -66,8 +66,8 @@ export function Header() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `relative inline-flex min-h-11 items-center whitespace-nowrap font-alt text-[0.86rem] font-semibold uppercase tracking-[0.12em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:bg-gold after:transition-[width] after:duration-500 ${
-                      isActive ? 'text-energy after:w-full' : 'text-silver/75 after:w-0 hover:text-energy hover:after:w-full'
+                    `relative inline-flex min-h-11 items-center whitespace-nowrap font-alt text-[0.86rem] font-semibold uppercase tracking-[0.12em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:bg-primary after:transition-[width] after:duration-500 ${
+                      isActive ? 'text-primary after:w-full' : 'text-silver after:w-0 hover:text-primary hover:after:w-full'
                     }`
                   }
                 >
@@ -82,10 +82,10 @@ export function Header() {
           <div className="hidden sm:block"><LanguageSelect id="lang-header" /></div>
           <Link
             to="/shop"
-            className="hidden min-h-11 items-center gap-2 bg-gold px-4 font-alt text-sm font-bold uppercase tracking-[0.14em] text-deep transition-colors hover:bg-[#e6b862] md:inline-flex"
+            className="hidden min-h-11 items-center gap-2 bg-primary px-4 font-alt text-sm font-bold uppercase tracking-[0.14em] text-deep transition-colors hover:bg-primary-hover active:bg-primary-active disabled:bg-disabled disabled:text-disabled-text md:inline-flex"
           >
             {t('nav.shop')}
-            <span className="border-l border-deep/30 pl-2 text-[0.68rem] font-semibold tracking-[0.1em] opacity-80">{t('nav.comingSoon')}</span>
+            <span className="border-l border-deep/40 pl-2 text-[0.68rem] font-semibold tracking-[0.1em] opacity-80">{t('nav.comingSoon')}</span>
           </Link>
           <button
             ref={toggleRef}
@@ -94,7 +94,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
-            className="relative z-10 inline-flex size-12 items-center justify-center text-energy xl:hidden"
+            className="relative z-10 inline-flex size-12 items-center justify-center text-ice xl:hidden"
           >
             <Menu aria-hidden className={`absolute size-6 transition-[opacity,transform] duration-500 ease-smooth ${open ? 'rotate-90 scale-75 opacity-0' : 'rotate-0 scale-100 opacity-100'}`} />
             <X aria-hidden className={`absolute size-6 transition-[opacity,transform] duration-500 ease-smooth ${open ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-75 opacity-0'}`} />
@@ -126,7 +126,7 @@ export function Header() {
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `flex min-h-16 items-baseline gap-4 py-3 display text-[2.1rem] transition-colors ${isActive ? 'text-gold' : 'text-energy hover:text-gold'}`
+                      `flex min-h-16 items-baseline gap-4 py-3 display text-[2.1rem] transition-colors ${isActive ? 'text-primary' : 'text-ice hover:text-primary'}`
                     }
                   >
                     <span className="font-alt text-xs not-italic tracking-[0.2em] text-muted">{String(i + 1).padStart(2, '0')}</span>
@@ -138,7 +138,7 @@ export function Header() {
           </nav>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <LanguageSelect id="lang-mobile" />
-            <Link to="/shop" className="inline-flex min-h-11 items-center gap-2 bg-gold px-4 font-alt text-sm font-bold uppercase tracking-[0.14em] text-deep">
+            <Link to="/shop" className="inline-flex min-h-11 items-center gap-2 bg-primary px-4 font-alt text-sm font-bold uppercase tracking-[0.14em] text-deep transition-colors hover:bg-primary-hover active:bg-primary-active">
               {t('nav.shop')} · {t('nav.comingSoon')}
             </Link>
           </div>

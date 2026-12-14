@@ -24,7 +24,7 @@ export default function Heritage() {
               </div>
             </div>
             <div className={`col-span-4 md:col-span-6 lg:col-span-4 ${i % 2 ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-9'}`}>
-              <p data-reveal className="font-alt text-sm font-bold tracking-[0.25em] text-gold">{String(i + 1).padStart(2, '0')}</p>
+              <p data-reveal className="font-alt text-sm font-bold tracking-[0.25em] text-primary">{String(i + 1).padStart(2, '0')}</p>
               <h2 data-reveal className="display mt-4 text-[clamp(2.6rem,5vw,4.5rem)]">{s.title}</h2>
               <p data-reveal className="mt-5 text-lg leading-relaxed text-silver/85">{s.body}</p>
             </div>

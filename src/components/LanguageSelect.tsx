@@ -12,10 +12,10 @@ export function LanguageSelect({ className = '', id = 'lang' }: { className?: st
         id={id}
         value={i18n.resolvedLanguage}
         onChange={(e) => i18n.changeLanguage(e.target.value)}
-        className="min-h-11 cursor-pointer appearance-none border border-silver/20 bg-transparent py-2 pl-9 pr-8 font-alt text-sm font-semibold uppercase tracking-[0.15em] text-energy transition-colors hover:border-silver/50"
+        className="min-h-11 cursor-pointer appearance-none border border-line bg-transparent py-2 pl-9 pr-8 font-alt text-sm font-semibold uppercase tracking-[0.15em] text-ice transition-colors hover:border-line-hover focus:border-primary"
       >
         {LANGUAGES.map((l) => (
-          <option key={l.code} value={l.code} lang={l.code} title={l.label} className="bg-kavkaz text-energy">
+          <option key={l.code} value={l.code} lang={l.code} title={l.label} className="bg-kavkaz text-ice">
             {l.short}
           </option>
         ))}

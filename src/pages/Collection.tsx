@@ -30,7 +30,7 @@ export default function Collection() {
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
                 className={`min-h-11 border px-4 font-alt text-sm font-bold uppercase tracking-[0.14em] transition-colors ${
-                  filter === f ? 'border-gold bg-gold text-deep' : 'border-silver/25 text-silver hover:border-silver/60 hover:text-energy'
+                  filter === f ? 'border-primary bg-primary text-deep' : 'border-line text-silver hover:border-line-hover hover:text-primary'
                 }`}
               >
                 {f ? t(`families.${f}`) : t('common.all')}

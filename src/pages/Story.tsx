@@ -24,7 +24,7 @@ export default function Story() {
       <section className="shell py-24 lg:py-36">
         {blocks.map(([h, b], i) => (
           <article key={i} className="grid-cols-layout gap-y-6 border-t border-line py-12 lg:py-16">
-            <p data-reveal className="col-span-4 font-alt text-sm font-bold tracking-[0.25em] text-gold md:col-span-2 lg:col-span-2">{String(i + 1).padStart(2, '0')}</p>
+            <p data-reveal className="col-span-4 font-alt text-sm font-bold tracking-[0.25em] text-primary md:col-span-2 lg:col-span-2">{String(i + 1).padStart(2, '0')}</p>
             <h2 data-reveal className="display col-span-4 text-5xl md:col-span-6 lg:col-span-4 lg:text-6xl">{t(`pages.story.${h}`)}</h2>
             <p data-reveal className="col-span-4 text-lg leading-relaxed text-silver/85 md:col-span-6 md:col-start-3 lg:col-span-5 lg:col-start-8">{t(`pages.story.${b}`)}</p>
           </article>
@@ -36,8 +36,8 @@ export default function Story() {
           <h2 id="values-title" data-reveal className="display text-[clamp(3rem,7vw,6rem)]">{t('pages.story.valuesTitle')}</h2>
           <ul className="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
-              <li key={i} data-reveal className="bg-deep p-8 lg:p-10">
-                <span className="font-alt text-sm font-bold tracking-[0.25em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <li key={i} data-reveal className="bg-surface p-8 transition-colors hover:bg-surface-hover lg:p-10">
+                <span className="font-alt text-sm font-bold tracking-[0.25em] text-primary">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="display mt-6 text-4xl">{v.title}</h3>
                 <p className="mt-3 text-silver/75">{v.body}</p>
               </li>
@@ -55,7 +55,7 @@ export default function Story() {
           <h2 id="manifest-title" className="eyebrow justify-center">{t('pages.story.manifestoTitle')}</h2>
           <div className="mt-10 space-y-2">
             {manifesto.map((line, i) => (
-              <p key={i} data-reveal className={`display text-[clamp(2.2rem,6vw,5rem)] ${i === manifesto.length - 1 ? 'text-gold' : ''}`}>{line}</p>
+              <p key={i} data-reveal className={`display text-[clamp(2.2rem,6vw,5rem)] ${i === manifesto.length - 1 ? 'text-primary' : ''}`}>{line}</p>
             ))}
           </div>
           <div data-reveal className="mt-16 flex justify-center"><Logo className="w-[220px]" /></div>

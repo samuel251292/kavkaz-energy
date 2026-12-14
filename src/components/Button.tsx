@@ -4,11 +4,11 @@ import type { ReactNode } from 'react';
 
 type Variant = 'primary' | 'outline' | 'ghost';
 const base =
-  'group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-6 font-alt text-[0.95rem] font-bold uppercase tracking-[0.14em] transition-[color,background-color,border-color,transform] duration-500 ease-smooth active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50';
+  'group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-6 font-alt text-[0.95rem] font-bold uppercase tracking-[0.14em] transition-[color,background-color,border-color,transform] duration-500 ease-smooth active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100';
 const variants: Record<Variant, string> = {
-  primary: 'bg-gold text-deep hover:bg-[#e6b862] [clip-path:polygon(0_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%)]',
-  outline: 'border border-silver/35 text-energy hover:border-gold hover:text-gold',
-  ghost: 'px-0 text-energy hover:text-gold',
+  primary: 'bg-primary text-deep hover:bg-primary-hover active:bg-primary-active disabled:bg-disabled disabled:text-disabled-text [clip-path:polygon(0_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%)]',
+  outline: 'border border-silver text-silver hover:border-primary hover:text-primary active:border-primary-active active:text-primary-active disabled:border-line disabled:text-disabled-text',
+  ghost: 'text-silver hover:bg-surface-hover hover:text-primary active:text-primary-active disabled:text-disabled-text',
 };
 
 interface Common { children: ReactNode; variant?: Variant; className?: string; arrow?: boolean }

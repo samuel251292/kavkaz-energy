@@ -26,10 +26,10 @@ export function Manifesto() {
     <section ref={ref} aria-labelledby="manifesto-title" className="relative overflow-hidden bg-kavkaz py-28 lg:py-44">
       <div className="shell grid-cols-layout gap-y-14">
         <div className="col-span-4 min-w-0 md:col-span-8 lg:col-span-8">
-          <p className="eyebrow mb-10 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />{t('manifesto.eyebrow')}</p>
+          <p className="eyebrow mb-10 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-primary" />{t('manifesto.eyebrow')}</p>
           <h2 id="manifesto-title" className="display text-[clamp(2.6rem,12vw,10.5rem)] leading-[0.84]">
             {words.map((w, i) => (
-              <span key={i} data-word className={`-my-[0.08em] block w-fit py-[0.08em] pr-[0.12em] ${i === 1 ? 'ml-[4%] text-gold md:ml-[6%]' : i === 2 ? 'ml-[8%] metal-text md:ml-[12%]' : 'metal-text'}`}>{w}</span>
+              <span key={i} data-word className={`-my-[0.08em] block w-fit py-[0.08em] pr-[0.12em] ${i === 1 ? 'ml-[4%] text-primary md:ml-[6%]' : i === 2 ? 'ml-[8%] metal-text md:ml-[12%]' : 'metal-text'}`}>{w}</span>
             ))}
           </h2>
         </div>
@@ -38,7 +38,7 @@ export function Manifesto() {
           <ul className="mt-10 grid grid-cols-2 border-t border-line">
             {values.map((v, i) => (
               <li key={i} className="flex items-baseline gap-3 border-b border-line py-4 font-alt text-sm font-semibold uppercase tracking-[0.2em] text-silver/80">
-                <span className="text-xs text-gold">{String(i + 1).padStart(2, '0')}</span>{v}
+                <span className="text-xs text-primary">{String(i + 1).padStart(2, '0')}</span>{v}
               </li>
             ))}
           </ul>

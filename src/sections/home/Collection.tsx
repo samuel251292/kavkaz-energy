@@ -164,7 +164,7 @@ export function Collection({ index, onChange }: Props) {
             <p className="mt-2 max-w-md text-silver/80">{t(`products.${active.slug}.short`)}</p>
             <Link
               to={`/energy-collection/${active.slug}`}
-              className="mt-4 inline-flex min-h-11 items-center gap-2 font-alt font-bold uppercase tracking-[0.16em] text-energy underline decoration-[color:var(--accent)] decoration-2 underline-offset-8 hover:text-gold"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 font-alt font-bold uppercase tracking-[0.16em] text-ice underline decoration-[color:var(--accent)] decoration-2 underline-offset-8 hover:text-primary"
             >
               {t('collection.discover', { name: t(`products.${active.slug}.name`) })}
             </Link>
@@ -172,11 +172,11 @@ export function Collection({ index, onChange }: Props) {
           <div className="flex flex-col items-start gap-4 md:items-end">
             <div className="flex gap-2">
               <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label={t('common.previous')}
-                className="inline-flex size-14 items-center justify-center border border-silver/30 text-energy transition-colors hover:border-gold hover:text-gold disabled:opacity-30">
+                className="inline-flex size-14 items-center justify-center border border-line text-ice transition-colors hover:border-primary hover:text-primary disabled:opacity-30">
                 <ArrowLeft className="size-5" />
               </button>
               <button type="button" onClick={() => go(index + 1)} disabled={index === total - 1} aria-label={t('common.next')}
-                className="inline-flex size-14 items-center justify-center border border-silver/30 text-energy transition-colors hover:border-gold hover:text-gold disabled:opacity-30">
+                className="inline-flex size-14 items-center justify-center border border-line text-ice transition-colors hover:border-primary hover:text-primary disabled:opacity-30">
                 <ArrowRight className="size-5" />
               </button>
             </div>
@@ -196,7 +196,7 @@ export function Collection({ index, onChange }: Props) {
                   aria-pressed={i === index}
                   className="group flex min-h-11 min-w-11 flex-col items-center justify-end gap-2 px-1"
                 >
-                  <span className="h-1 w-8 transition-[background-color] duration-700 ease-smooth md:w-12" style={{ background: i === index ? p.accent : 'rgb(201 209 219 / 0.2)' }} />
+                  <span className="h-1 w-8 transition-[background-color] duration-700 ease-smooth md:w-12" style={{ background: i === index ? p.accent : 'var(--color-line)' }} />
                 </button>
               </li>
             ))}

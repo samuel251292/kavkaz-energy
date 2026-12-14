@@ -9,11 +9,13 @@ export type FlavourFamily = 'classic' | 'fruit' | 'fresh' | 'heritage';
 
 export interface Product {
   slug: string;
-  /** primary accent used for backgrounds, glows and UI highlights */
+  /** official edition colour (mirrors the --product-* CSS tokens) */
+  color: string;
+  /** legible tint of `color` for text, lines and indicators on dark backgrounds (WCAG AA ≥ 4.5:1) */
   accent: string;
-  /** darker companion tone for gradients */
+  /** darker companion tone of `color` for gradients */
   accentDeep: string;
-  /** RGB triplet of accent, used for rgba() */
+  /** RGB triplet of the official colour, used for rgba() glows */
   accentRgb: string;
   family: FlavourFamily;
   /** confirmed data — null means "not yet confirmed" */
@@ -23,19 +25,53 @@ export interface Product {
   available: boolean;
 }
 
-export const products: Product[] = [
-  { slug: 'original', accent: '#8fa3b8', accentDeep: '#0b1219', accentRgb: '143 163 184', family: 'classic' },
-  { slug: 'zero-sugar', accent: '#c9d1db', accentDeep: '#1a1f26', accentRgb: '201 209 219', family: 'classic' },
-  { slug: 'ice', accent: '#2f7bff', accentDeep: '#04122e', accentRgb: '47 123 255', family: 'fresh' },
-  { slug: 'pomegranate', accent: '#e0233f', accentDeep: '#2a0710', accentRgb: '224 35 63', family: 'fruit' },
-  { slug: 'wild-berry', accent: '#9b3dff', accentDeep: '#1a0833', accentRgb: '155 61 255', family: 'fruit' },
-  { slug: 'lemon-mint', accent: '#9bdc28', accentDeep: '#122406', accentRgb: '155 220 40', family: 'fresh' },
-  { slug: 'black-cherry', accent: '#c21e5a', accentDeep: '#250514', accentRgb: '194 30 90', family: 'fruit' },
-  { slug: 'mango-passion-fruit', accent: '#f39a12', accentDeep: '#2c1603', accentRgb: '243 154 18', family: 'fruit' },
-  { slug: 'caucasus-herbs', accent: '#1fa36b', accentDeep: '#03201a', accentRgb: '31 163 107', family: 'heritage' },
-  { slug: 'peach', accent: '#f0704a', accentDeep: '#2c0e07', accentRgb: '240 112 74', family: 'fruit' },
-  { slug: 'tarchun', accent: '#22c55e', accentDeep: '#032012', accentRgb: '34 197 94', family: 'heritage' },
-].map((p) => ({ ...p, family: p.family as FlavourFamily, canSizeMl: null, ingredients: null, nutrition: null, available: false }));
+/** Official edition colours (KAVKAZ product colour system). Kept in sync with --product-* in index.css. */
+const PRODUCT_COLORS: [string, string, FlavourFamily][] = [
+  ['original', '#111111', 'classic'],
+  ['zero-sugar', '#f0f0f0', 'classic'],
+  ['ice', '#0059b3', 'fresh'],
+  ['pomegranate', '#a71930', 'fruit'],
+  ['wild-berry', '#632c91', 'fruit'],
+  ['lemon-mint', '#327b42', 'fresh'],
+  ['black-cherry', '#650d24', 'fruit'],
+  ['mango-passion-fruit', '#eca018', 'fruit'],
+  ['caucasus-herbs', '#123b2d', 'heritage'],
+  ['peach', '#e99470', 'fruit'],
+  ['tarchun', '#168b32', 'heritage'],
+];
+
+const BG = [8, 15, 20]; // KAVKAZ Black
+const hexToRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const toHex = (c: number[]) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
+const lum = (c: number[]) => {
+  const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: number[], b: number[]) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+/** Lighten the official colour toward white only as far as needed for AA text contrast on KAVKAZ Black. */
+const legibleTint = (c: number[]) => {
+  for (let t = 0; t <= 1; t += 0.02) { const m = mix(c, [255, 255, 255], t); if (contrast(m, BG) >= 4.5) return m; }
+  return [255, 255, 255];
+};
+
+export const products: Product[] = PRODUCT_COLORS.map(([slug, color, family]) => {
+  const rgb = hexToRgb(color);
+  // very dark editions (Original) need a visible glow, so their rgb glow uses the legible tint
+  const glow = lum(rgb) < 0.02 ? legibleTint(rgb) : rgb;
+  return {
+    slug,
+    color,
+    accent: toHex(legibleTint(rgb)),
+    accentDeep: toHex(mix(rgb, [3, 6, 9], 0.78)),
+    accentRgb: glow.map(Math.round).join(' '),
+    family,
+    canSizeMl: null,
+    ingredients: null,
+    nutrition: null,
+    available: false,
+  };
+});
 
 export const families: FlavourFamily[] = ['classic', 'fruit', 'fresh', 'heritage'];
 
@@ -51,4 +87,4 @@ export const productImage = (slug: string) => ({
 
 /** inline style that drives the flavour accent of any subtree */
 export const accentStyle = (p: Product) =>
-  ({ '--accent': p.accent, '--accent-deep': p.accentDeep, '--accent-rgb': p.accentRgb }) as React.CSSProperties;
+  ({ '--product': p.color, '--accent': p.accent, '--accent-deep': p.accentDeep, '--accent-rgb': p.accentRgb }) as React.CSSProperties;

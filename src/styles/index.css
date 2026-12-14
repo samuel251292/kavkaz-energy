@@ -2,14 +2,30 @@
 
 /* ───────────────────────── Design tokens ───────────────────────── */
 @theme {
-  --color-kavkaz: #080f14;
-  --color-deep: #030609;
-  --color-electric: #0e5bff;
-  --color-silver: #c9d1db;
-  --color-gold: #d4a046;
-  --color-energy: #ffffff;
-  --color-line: rgb(201 209 219 / 0.14);
-  --color-muted: #8d98a6;
+  /* ── Corporate palette, derived from the KAVKAZ master logo ── */
+  --color-primary: #009fe3;          /* Glacier Blue — primary brand colour */
+  --color-primary-hover: #33b5ed;
+  --color-primary-active: #007db5;
+  --color-primary-focus: #66ccff;
+  --color-silver: #c9d1db;           /* Mountain Silver — secondary brand colour */
+  --color-silver-hover: #e2e8f0;
+  --color-silver-active: #a7b3c1;
+  --color-kavkaz: #080f14;           /* KAVKAZ Black — main background */
+  --color-deep: #030609;             /* Deep Black — footer, cinematic sections */
+  --color-mountain: #123047;         /* Deep Mountain Blue — secondary background */
+  --color-surface: #101a23;
+  --color-surface-hover: #162531;
+  --color-ice: #f5f7fa;              /* Ice White — primary text */
+  --color-muted: #7c8a99;            /* Slate Grey — muted text */
+  --color-line: #263746;             /* default border */
+  --color-line-hover: #009fe3;
+  --color-disabled: #1b2630;
+  --color-disabled-text: #64748b;
+  /* functional status colours — never used as brand accents */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #009fe3;
 
   --font-display: 'Barlow Condensed', 'Roboto Condensed', 'Rajdhani', 'Arial Narrow', sans-serif;
   --font-alt: 'Rajdhani', 'Barlow Condensed', 'Roboto Condensed', sans-serif;
@@ -24,9 +40,51 @@
 }
 
 :root {
-  /* Flavour accent — overwritten per product via inline style on sections */
-  --accent: #0e5bff;
-  --accent-rgb: 14 91 255;
+  /* Brief token names → aliases of the theme tokens above (single source of truth) */
+  --brand-primary: var(--color-primary);
+  --brand-secondary: var(--color-silver);
+  --background: var(--color-kavkaz);
+  --background-deep: var(--color-deep);
+  --background-secondary: var(--color-mountain);
+  --surface: var(--color-surface);
+  --surface-hover: var(--color-surface-hover);
+  --text-primary: var(--color-ice);
+  --text-secondary: var(--color-silver);
+  --text-muted: var(--color-muted);
+  --text-inverse: var(--color-deep);
+  --primary-default: var(--color-primary);
+  --primary-hover: var(--color-primary-hover);
+  --primary-active: var(--color-primary-active);
+  --primary-focus: var(--color-primary-focus);
+  --secondary-default: var(--color-silver);
+  --secondary-hover: var(--color-silver-hover);
+  --secondary-active: var(--color-silver-active);
+  --border-default: var(--color-line);
+  --border-hover: var(--color-line-hover);
+  --border-active: var(--color-primary);
+  --disabled-background: var(--color-disabled);
+  --disabled-text: var(--color-disabled-text);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --error: var(--color-error);
+  --info: var(--color-info);
+
+  /* Product colours — only for flavour-related areas (carousel, cards, product pages) */
+  --product-original: #111111;
+  --product-zero-sugar: #f0f0f0;
+  --product-ice: #0059b3;
+  --product-pomegranate: #a71930;
+  --product-wild-berry: #632c91;
+  --product-lemon-mint: #327b42;
+  --product-black-cherry: #650d24;
+  --product-mango-passion: #eca018;
+  --product-caucasus-herbs: #123b2d;
+  --product-peach: #e99470;
+  --product-tarchun: #168b32;
+
+  /* Flavour accent — overwritten per product via inline style on product sections */
+  --accent: var(--color-primary);
+  --accent-rgb: 0 159 227;
   --header-h: 76px;
   --gutter: 1.25rem;
   color-scheme: dark;
@@ -40,7 +98,7 @@
 
 html {
   background: var(--color-deep);
-  color: var(--color-energy);
+  color: var(--color-ice);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: var(--header-h);
 }
@@ -56,7 +114,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: var(--color-gold); color: var(--color-deep); }
+::selection { background: var(--color-primary); color: var(--color-deep); }
 
 /* ───────────────────────── Layout system ───────────────────────── */
 @utility shell {
@@ -89,7 +147,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.32em;
   font-size: 0.78rem;
-  color: var(--color-gold);
+  color: var(--color-primary);
 }
 @utility metal-text {
   background: linear-gradient(176deg, #ffffff 8%, #c9d1db 38%, #6f7a87 52%, #e9eef3 66%, #9aa5b2 100%);
@@ -100,13 +158,13 @@ body {
 
 /* ───────────────────────── Focus & interaction ───────────────────────── */
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-primary-focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
 .skip-link {
   position: absolute; left: 1rem; top: -100px; z-index: 100;
-  background: var(--color-gold); color: var(--color-deep);
+  background: var(--color-primary); color: var(--color-deep);
   padding: 0.75rem 1rem; font-weight: 700;
 }
 .skip-link:focus { top: 1rem; }

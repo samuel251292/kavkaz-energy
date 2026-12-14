@@ -17,7 +17,7 @@ export function PerformanceSection() {
               <Photo name="sport" alt={t('performance.imageAlt')} className="block size-full" imgClassName="size-full object-cover object-[30%_center]" />
             </div>
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(8_15_20/0.85),transparent_50%)]" />
-            <p className="display absolute bottom-6 left-6 text-[clamp(2rem,4vw,3.2rem)] text-energy/90">01 — {areas[0]?.title}</p>
+            <p className="display absolute bottom-6 left-6 text-[clamp(2rem,4vw,3.2rem)] text-ice/90">01 — {areas[0]?.title}</p>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-4">
             <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden">
@@ -35,9 +35,9 @@ export function PerformanceSection() {
           <dl className="mt-12">
             {areas.map((a, i) => (
               <div key={i} data-reveal className="group grid grid-cols-[3rem_1fr] gap-4 border-t border-line py-5 last:border-b">
-                <span className="pt-1 font-alt text-sm font-bold tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="pt-1 font-alt text-sm font-bold tracking-[0.2em] text-primary">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <dt className="display text-2xl transition-colors group-hover:text-gold md:text-3xl">{a.title}</dt>
+                  <dt className="display text-2xl transition-colors group-hover:text-primary md:text-3xl">{a.title}</dt>
                   <dd className="mt-1 text-silver/70">{a.body}</dd>
                 </div>
               </div>

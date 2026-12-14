@@ -43,7 +43,7 @@ export function Hero() {
       </div>
       {/* Layer 2 — light, mist and readability gradients */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_72%_55%,rgb(14_91_255/0.16),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_72%_55%,color-mix(in_srgb,var(--color-primary)_14%,transparent),transparent_70%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-deep)_0%,rgb(3_6_9/0.82)_32%,rgb(3_6_9/0.15)_70%,rgb(3_6_9/0.4)_100%)] max-lg:bg-[linear-gradient(180deg,rgb(3_6_9/0.6)_0%,rgb(3_6_9/0.25)_40%,var(--color-deep)_100%)]" />
         <div data-hero="mist" className="absolute inset-x-0 -bottom-px h-[55%] bg-[linear-gradient(to_top,var(--color-kavkaz)_0%,var(--color-kavkaz)_12%,rgb(8_15_20/0.6)_45%,transparent_100%)]" />
       </div>
@@ -63,7 +63,7 @@ export function Hero() {
           <ul data-hero="fade" className="mt-12 hidden gap-8 border-t border-line pt-6 md:flex">
             {pillars.map((p, i) => (
               <li key={i} className="font-alt text-sm font-semibold uppercase tracking-[0.22em] text-silver/70">
-                <span className="mr-2 text-gold">0{i + 1}</span>{p}
+                <span className="mr-2 text-primary">0{i + 1}</span>{p}
               </li>
             ))}
           </ul>
@@ -72,7 +72,7 @@ export function Hero() {
         {/* Layer 3 — product */}
         <div data-hero="can-wrap" className="relative col-span-4 flex justify-center md:col-span-8 lg:col-span-5 lg:col-start-8 max-lg:order-1 max-lg:pt-4">
           <div aria-hidden className="absolute bottom-[4%] left-1/2 h-10 w-[55%] -translate-x-1/2 rounded-[50%] bg-black/80 blur-2xl" />
-          <div aria-hidden className="absolute left-1/2 top-1/2 size-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric/20 blur-[90px]" />
+          <div aria-hidden className="absolute left-1/2 top-1/2 size-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mountain/60 blur-[90px]" />
           <div data-hero="can" className="relative">
             <div className="motion-safe:[animation:float_7s_ease-in-out_infinite]">
               <CanImage slug="original" eager alt={t('hero.canAlt')} className="w-[30vw] max-w-[118px] drop-shadow-[0_40px_60px_rgba(0,0,0,0.7)] sm:max-w-[190px] lg:w-[min(14vw,210px)] lg:max-w-none" />
@@ -84,7 +84,7 @@ export function Hero() {
       <div aria-hidden className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
         <span className="font-alt text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-silver/60">{t('common.scroll')}</span>
         <span className="relative block h-12 w-px overflow-hidden bg-silver/15">
-          <span className="absolute inset-x-0 top-0 h-1/2 bg-gold motion-safe:[animation:scroll-cue_2.2s_ease-in-out_infinite]" />
+          <span className="absolute inset-x-0 top-0 h-1/2 bg-primary motion-safe:[animation:scroll-cue_2.2s_ease-in-out_infinite]" />
         </span>
       </div>
     </section>

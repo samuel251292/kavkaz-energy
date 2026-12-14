@@ -33,9 +33,9 @@ export default function Contact() {
                 role="radio"
                 aria-checked={active}
                 onClick={() => setParams({ topic: key }, { replace: true, preventScrollReset: true })}
-                className={`flex items-start gap-4 border p-5 text-left transition-colors ${active ? 'border-gold bg-gold/[0.06]' : 'border-line hover:border-silver/40'}`}
+                className={`flex items-start gap-4 border p-5 text-left transition-colors ${active ? 'border-primary bg-primary/[0.06]' : 'border-line hover:border-line-hover'}`}
               >
-                <Icon aria-hidden strokeWidth={1.4} className={`mt-1 size-6 shrink-0 ${active ? 'text-gold' : 'text-silver/60'}`} />
+                <Icon aria-hidden strokeWidth={1.4} className={`mt-1 size-6 shrink-0 ${active ? 'text-primary' : 'text-silver/60'}`} />
                 <span>
                   <span className="display block text-2xl">{t(`pages.contact.topics.${key}`)}</span>
                   <span className="mt-1 block text-sm text-silver/70">{t(`pages.contact.topicBodies.${key}`)}</span>

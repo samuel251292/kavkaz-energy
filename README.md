@@ -48,7 +48,7 @@ assets-src/                 original supplied files (logo, screen design, can li
 - Fonts are self-hosted via Fontsource (no Google Fonts requests → GDPR-friendly). Roboto Condensed covers Cyrillic headlines, since Barlow Condensed has no Cyrillic.
 
 ## Design system
-Colours (`src/styles/index.css` `@theme`): kavkaz `#080F14`, deep `#030609`, electric `#0E5BFF`, silver `#C9D1DB`, gold `#D4A046`, energy `#FFFFFF`.
+Colours: see `docs/color-system.md` (Glacier Blue `#009FE3` primary, Mountain Silver `#C9D1DB` secondary, KAVKAZ Black `#080F14` background; all tokens in `src/styles/index.css`).
 Flavour accents are CSS custom properties (`--accent`, `--accent-rgb`, `--accent-deep`) set per product via `accentStyle()`.
 Grid: `grid-cols-layout` = 4 / 8 / 12 columns; `shell` = max 1440 px with responsive gutters.
 

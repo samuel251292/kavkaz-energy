@@ -53,7 +53,7 @@ function Detail({ slug }: { slug: string }) {
         <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `radial-gradient(ellipse 50% 60% at 68% 50%, rgb(${p.accentRgb} / 0.3), transparent 70%), linear-gradient(180deg, var(--color-deep), ${p.accentDeep} 70%, var(--color-kavkaz))` }} />
         <div className="shell grid-cols-layout min-h-[calc(100svh-var(--header-h))] items-center gap-y-10 py-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-6 max-lg:order-2">
-            <Link to="/energy-collection" className="inline-flex min-h-11 items-center gap-2 font-alt text-sm font-bold uppercase tracking-[0.16em] text-silver/80 hover:text-gold">
+            <Link to="/energy-collection" className="inline-flex min-h-11 items-center gap-2 font-alt text-sm font-bold uppercase tracking-[0.16em] text-silver/80 hover:text-primary">
               <ArrowLeft className="size-4" /> {t('pages.product.back')}
             </Link>
             <p data-reveal className="eyebrow mt-8" style={{ color: p.accent }}>{t(`families.${p.family}`)} · {t('common.edition')}</p>
@@ -67,7 +67,7 @@ function Detail({ slug }: { slug: string }) {
               </ul>
             </div>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
-              <span className="inline-flex min-h-12 items-center border border-gold/60 px-5 font-alt font-bold uppercase tracking-[0.14em] text-gold">{t('common.comingSoon')}</span>
+              <span className="inline-flex min-h-12 items-center border border-primary/60 px-5 font-alt font-bold uppercase tracking-[0.14em] text-primary">{t('common.comingSoon')}</span>
               <Button to="/shop" variant="outline">{t('pages.product.notifyCta')}</Button>
             </div>
           </div>

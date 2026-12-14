@@ -18,8 +18,8 @@ export default function Partnerships() {
         <h2 data-reveal className="display text-[clamp(2.8rem,6vw,5rem)]">{t('pages.partnerships.whyTitle')}</h2>
         <ul className="mt-12 grid gap-px bg-line md:grid-cols-3">
           {why.map((w, i) => (
-            <li key={i} data-reveal className="bg-kavkaz p-8">
-              <span className="font-alt text-sm font-bold tracking-[0.25em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+            <li key={i} data-reveal className="bg-surface p-8 transition-colors hover:bg-surface-hover">
+              <span className="font-alt text-sm font-bold tracking-[0.25em] text-primary">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="display mt-5 text-3xl">{w.title}</h3>
               <p className="mt-3 text-silver/75">{w.body}</p>
             </li>
@@ -30,7 +30,7 @@ export default function Partnerships() {
             const Icon = CHANNEL_ICONS[i];
             return (
               <li key={i} data-reveal className="flex items-center gap-3 border border-line px-4 py-3 text-silver">
-                <Icon aria-hidden strokeWidth={1.4} className="size-5 text-gold" /> {c}
+                <Icon aria-hidden strokeWidth={1.4} className="size-5 text-primary" /> {c}
               </li>
             );
           })}

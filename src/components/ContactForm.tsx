@@ -69,7 +69,7 @@ export function ContactForm({ kind, topic, topics, channels }: Props) {
           {status === 'sending' ? t('forms.sending') : kind === 'partner' ? t('pages.partnerships.submit') : t('forms.send')}
         </Button>
         <div aria-live="polite">
-          {msg && <p role="status" className={`border-l-2 pl-4 text-sm ${status === 'success' ? 'border-gold text-energy' : 'border-[#ff6b6b] text-silver'}`}>{msg}</p>}
+          {msg && <p role="status" className={`border-l-2 pl-4 text-sm ${status === 'success' ? 'border-success text-ice' : 'border-error text-silver'}`}>{msg}</p>}
         </div>
       </div>
     </form>

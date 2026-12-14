@@ -22,7 +22,7 @@ export function HeritageSection() {
         <div className="shell relative flex h-full flex-col justify-end pb-12">
           <Eyebrow>{t('heritage.eyebrow')}</Eyebrow>
           <h2 id="heritage-title" data-reveal className="display mt-6 max-w-[12ch] text-[clamp(3.4rem,10vw,9.5rem)]">
-            <span className="text-energy [text-shadow:0_4px_40px_rgba(0,0,0,0.6)]">{t('heritage.title')}</span>
+            <span className="text-ice [text-shadow:0_4px_40px_rgba(0,0,0,0.6)]">{t('heritage.title')}</span>
           </h2>
         </div>
       </div>
@@ -31,7 +31,7 @@ export function HeritageSection() {
         <ol className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
           {points.map((p, i) => (
             <li key={i} data-reveal className="grid grid-cols-[3rem_1fr] gap-4 border-t border-line py-6 last:border-b">
-              <span className="font-alt text-sm font-bold tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-alt text-sm font-bold tracking-[0.2em] text-primary">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className="display text-3xl">{p.title}</h3>
                 <p className="mt-2 text-silver/75">{p.body}</p>

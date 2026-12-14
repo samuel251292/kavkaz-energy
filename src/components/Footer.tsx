@@ -8,7 +8,7 @@ import { LanguageSelect } from './LanguageSelect';
 import { openCookieSettings } from './CookieDialog';
 import { asset } from '../lib/asset';
 
-const linkCls = 'inline-flex min-h-11 items-center text-[0.95rem] text-silver/75 transition-colors hover:text-gold lg:min-h-9';
+const linkCls = 'inline-flex min-h-11 items-center text-[0.95rem] text-silver/75 transition-colors hover:text-primary lg:min-h-9';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -47,7 +47,7 @@ export function Footer() {
           <div className="col-span-4 md:col-span-4 lg:col-span-2">
             <h2 className="eyebrow mb-5">{t('footer.contact')}</h2>
             <p className="text-sm text-silver/70">{t('footer.contactText')}</p>
-            <Link to="/contact" className={`${linkCls} text-energy`}>{t('nav.contact')} →</Link>
+            <Link to="/contact" className={`${linkCls} text-ice`}>{t('nav.contact')} →</Link>
             <h2 className="eyebrow mb-3 mt-8">{t('footer.social')}</h2>
             <p className="text-sm text-silver/60">{t('footer.socialPending')}</p>
           </div>

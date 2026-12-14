@@ -24,7 +24,7 @@ export default function Performance() {
               <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden">
                 <Photo name={IMAGES[i]} alt="" className="block size-full" imgClassName={`size-full object-cover ${POSITION[IMAGES[i]] ?? 'object-center'} transition-transform duration-1000 hover:scale-105`} />
               </div>
-              <p data-reveal className="mt-6 font-alt text-sm font-bold tracking-[0.25em] text-gold">{String(i + 1).padStart(2, '0')}</p>
+              <p data-reveal className="mt-6 font-alt text-sm font-bold tracking-[0.25em] text-primary">{String(i + 1).padStart(2, '0')}</p>
               <h2 data-reveal className="display mt-3 text-5xl">{s.title}</h2>
               <p data-reveal className="mt-4 max-w-md text-lg leading-relaxed text-silver/85">{s.body}</p>
             </li>

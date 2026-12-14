@@ -88,7 +88,7 @@ export function ProductExperience({ index }: { index: number }) {
                 <span className={`font-alt text-sm font-bold tracking-[0.25em] transition-colors duration-500 ${i === step ? 'text-primary' : 'text-muted'}`}>
                   {String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
                 </span>
-                <h3 className={`display mt-4 text-[clamp(2.2rem,4.5vw,3.8rem)] transition-opacity duration-500 ${i === step ? 'opacity-100' : 'opacity-40'}`}>{s.title}</h3>
+                <h3 className={`display mt-4 text-[clamp(2.2rem,4vw,3.4rem)] hyphens-auto break-words transition-opacity duration-500 ${i === step ? 'opacity-100' : 'opacity-40'}`}>{s.title}</h3>
                 <p className={`mt-4 max-w-md text-lg leading-relaxed transition-colors duration-500 ${i === step ? 'text-silver' : 'text-silver/40'}`}>{s.body}</p>
               </li>
             ))}
@@ -100,20 +100,21 @@ export function ProductExperience({ index }: { index: number }) {
         <div className="col-span-4 pb-20 md:col-span-8 lg:hidden">
           <div
             ref={track}
+            // right padding = viewport − card − gutter, so the last card snaps to the same edge as the others
             onScroll={onSwipe}
-            className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] pb-2 pl-[var(--gutter)] pr-[calc(22vw-var(--gutter))] md:pr-[calc(45vw-var(--gutter))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {steps.map((s, i) => (
               <article
                 key={i}
                 aria-roledescription="slide"
                 aria-label={`${i + 1} / ${steps.length}`}
-                className={`w-[84%] shrink-0 snap-start border bg-surface p-6 transition-colors duration-500 md:w-[60%] ${i === step ? 'border-[color:rgb(var(--accent-rgb)/0.55)]' : 'border-line'}`}
+                className={`w-[78vw] shrink-0 snap-start border bg-surface p-6 transition-colors duration-500 md:w-[55vw] ${i === step ? 'border-[color:rgb(var(--accent-rgb)/0.55)]' : 'border-line'}`}
               >
                 <span className="font-alt text-sm font-bold tracking-[0.25em] text-primary">
                   {String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
                 </span>
-                <h3 className="display mt-3 text-[2.2rem]">{s.title}</h3>
+                <h3 className="display mt-3 text-[clamp(1.75rem,8.5vw,2.2rem)] hyphens-auto break-words">{s.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-silver">{s.body}</p>
               </article>
             ))}

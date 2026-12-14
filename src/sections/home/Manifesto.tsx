@@ -26,10 +26,10 @@ export function Manifesto() {
     <section ref={ref} aria-labelledby="manifesto-title" className="relative overflow-hidden bg-kavkaz py-28 lg:py-44">
       <div className="shell grid-cols-layout gap-y-14">
         <div className="col-span-4 min-w-0 md:col-span-8 lg:col-span-8">
-          <p className="eyebrow mb-10 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-primary" />{t('manifesto.eyebrow')}</p>
-          <h2 id="manifesto-title" className="display text-[clamp(2.6rem,12vw,10.5rem)] leading-[0.84]">
+          <p className="eyebrow mb-10 flex items-center justify-center gap-3 md:justify-start"><span aria-hidden className="h-px w-8 bg-primary" />{t('manifesto.eyebrow')}</p>
+          <h2 id="manifesto-title" className="display mx-auto w-fit text-[16vw] leading-[0.84] max-md:[&:lang(ru)]:text-[12.4vw] md:mx-0 md:w-auto md:text-[clamp(2.6rem,12vw,10.5rem)]">
             {words.map((w, i) => (
-              <span key={i} data-word className={`-my-[0.08em] block w-fit py-[0.08em] pr-[0.12em] ${i === 1 ? 'ml-[4%] text-primary md:ml-[6%]' : i === 2 ? 'ml-[8%] metal-text md:ml-[12%]' : 'metal-text'}`}>{w}</span>
+              <span key={i} data-word className={`-my-[0.08em] block w-fit py-[0.08em] pr-[0.12em] ${i === 1 ? 'ml-[0.3em] text-primary md:ml-[6%]' : i === 2 ? 'ml-[0.6em] metal-text md:ml-[12%]' : 'metal-text'}`}>{w}</span>
             ))}
           </h2>
         </div>

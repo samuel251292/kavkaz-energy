@@ -46,7 +46,7 @@ export const productImage = (slug: string) => ({
   webp: `${asset(`/products/${slug}.webp`)} 1x, ${asset(`/products/${slug}@2x.webp`)} 2x`,
   src: asset(`/products/${slug}@2x.webp`),
   width: 300,
-  height: 894,
+  height: 978,
 });
 
 /** inline style that drives the flavour accent of any subtree */

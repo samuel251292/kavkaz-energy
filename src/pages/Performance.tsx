@@ -6,6 +6,8 @@ import { useReveal } from '../hooks/useReveal';
 import { usePageMeta } from '../lib/seo';
 
 const IMAGES = ['sport', 'mindset', 'lifestyle', 'nature'];
+// The photos carry their own label on the left; keep it fully in frame.
+const POSITION: Record<string, string> = { lifestyle: 'object-left', nature: 'object-left' };
 
 export default function Performance() {
   const { t } = useTranslation();
@@ -18,9 +20,9 @@ export default function Performance() {
       <section className="shell py-24 lg:py-36">
         <ul className="grid gap-x-6 gap-y-16 md:grid-cols-2">
           {sections.map((s, i) => (
-            <li key={s.title} className={i % 2 ? 'md:mt-32' : ''}>
+            <li key={s.title} className="flex flex-col">
               <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden">
-                <Photo name={IMAGES[i]} alt="" className="block size-full" imgClassName="size-full object-cover transition-transform duration-1000 hover:scale-105" />
+                <Photo name={IMAGES[i]} alt="" className="block size-full" imgClassName={`size-full object-cover ${POSITION[IMAGES[i]] ?? 'object-center'} transition-transform duration-1000 hover:scale-105`} />
               </div>
               <p data-reveal className="mt-6 font-alt text-sm font-bold tracking-[0.25em] text-gold">{String(i + 1).padStart(2, '0')}</p>
               <h2 data-reveal className="display mt-3 text-5xl">{s.title}</h2>

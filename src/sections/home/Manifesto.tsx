@@ -25,11 +25,11 @@ export function Manifesto() {
   return (
     <section ref={ref} aria-labelledby="manifesto-title" className="relative overflow-hidden bg-kavkaz py-28 lg:py-44">
       <div className="shell grid-cols-layout gap-y-14">
-        <div className="col-span-4 md:col-span-8 lg:col-span-7">
+        <div className="col-span-4 min-w-0 md:col-span-8 lg:col-span-8">
           <p className="eyebrow mb-10 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />{t('manifesto.eyebrow')}</p>
-          <h2 id="manifesto-title" className="display text-[clamp(4rem,14vw,12.5rem)] leading-[0.84]">
+          <h2 id="manifesto-title" className="display text-[clamp(2.6rem,12vw,10.5rem)] leading-[0.84]">
             {words.map((w, i) => (
-              <span key={w} data-word className={`block ${i === 1 ? 'pl-[8%] text-gold' : i === 2 ? 'pl-[16%] metal-text' : 'metal-text'}`}>{w}</span>
+              <span key={w} data-word className={`-my-[0.08em] block w-fit py-[0.08em] pr-[0.12em] ${i === 1 ? 'ml-[4%] text-gold md:ml-[6%]' : i === 2 ? 'ml-[8%] metal-text md:ml-[12%]' : 'metal-text'}`}>{w}</span>
             ))}
           </h2>
         </div>

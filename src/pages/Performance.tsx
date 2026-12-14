@@ -20,7 +20,7 @@ export default function Performance() {
       <section className="shell py-24 lg:py-36">
         <ul className="grid gap-x-6 gap-y-16 md:grid-cols-2">
           {sections.map((s, i) => (
-            <li key={s.title} className="flex flex-col">
+            <li key={i} className="flex flex-col">
               <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden">
                 <Photo name={IMAGES[i]} alt="" className="block size-full" imgClassName={`size-full object-cover ${POSITION[IMAGES[i]] ?? 'object-center'} transition-transform duration-1000 hover:scale-105`} />
               </div>

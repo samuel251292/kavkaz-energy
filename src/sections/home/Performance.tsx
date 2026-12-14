@@ -34,7 +34,7 @@ export function PerformanceSection() {
           <p data-reveal className="mt-6 max-w-lg text-lg leading-relaxed text-silver/85">{t('performance.lead')}</p>
           <dl className="mt-12">
             {areas.map((a, i) => (
-              <div key={a.title} data-reveal className="group grid grid-cols-[3rem_1fr] gap-4 border-t border-line py-5 last:border-b">
+              <div key={i} data-reveal className="group grid grid-cols-[3rem_1fr] gap-4 border-t border-line py-5 last:border-b">
                 <span className="pt-1 font-alt text-sm font-bold tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <dt className="display text-2xl transition-colors group-hover:text-gold md:text-3xl">{a.title}</dt>

@@ -17,7 +17,7 @@ export default function Heritage() {
       <PageHero eyebrow={t('pages.heritage.eyebrow')} title={t('pages.heritage.title')} lead={t('pages.heritage.lead')} image="heritage-eagle" imageAlt={t('heritage.imageAlt')} />
       <section className="shell space-y-24 py-24 lg:space-y-40 lg:py-40">
         {sections.map((s, i) => (
-          <article key={s.title} className="grid-cols-layout items-center gap-y-8">
+          <article key={i} className="grid-cols-layout items-center gap-y-8">
             <div data-reveal="mask" className={`relative col-span-4 aspect-[16/10] overflow-hidden md:col-span-8 lg:col-span-7 ${i % 2 ? 'lg:order-2 lg:col-start-6' : ''}`}>
               <div data-parallax="0.18" className="absolute -inset-y-[12%] inset-x-0">
                 <Photo name={IMAGES[i % IMAGES.length]} alt="" className="block size-full" imgClassName="size-full object-cover" />

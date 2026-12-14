@@ -12,7 +12,7 @@ export default function Legal({ kind }: { kind: 'imprint' | 'privacy' }) {
       <p role="note" className="mt-8 max-w-2xl border-l-2 border-gold pl-5 text-lg text-silver/85">{t(`pages.${kind}.notice`)}</p>
       {kind === 'privacy' && <h2 className="display mt-14 text-3xl">{t('pages.privacy.summaryTitle')}</h2>}
       <ul className="mt-8 max-w-2xl border-t border-line">
-        {list.map((x) => <li key={x} className="border-b border-line py-4 text-silver/80">{x}</li>)}
+        {list.map((x, i) => <li key={i} className="border-b border-line py-4 text-silver/80">{x}</li>)}
       </ul>
     </section>
   );

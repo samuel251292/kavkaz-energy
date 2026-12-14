@@ -62,7 +62,7 @@ export function Hero() {
           </div>
           <ul data-hero="fade" className="mt-12 hidden gap-8 border-t border-line pt-6 md:flex">
             {pillars.map((p, i) => (
-              <li key={p} className="font-alt text-sm font-semibold uppercase tracking-[0.22em] text-silver/70">
+              <li key={i} className="font-alt text-sm font-semibold uppercase tracking-[0.22em] text-silver/70">
                 <span className="mr-2 text-gold">0{i + 1}</span>{p}
               </li>
             ))}

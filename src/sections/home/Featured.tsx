@@ -30,7 +30,7 @@ export function Featured() {
               <li key={i} className="border border-[color:rgb(var(--accent-rgb)/0.45)] px-4 py-2 font-alt text-sm font-semibold uppercase tracking-[0.16em] text-ice">{tag}</li>
             ))}
           </ul>
-          <div data-reveal className="mt-10"><Button to="/energy-collection/tarchun">{t('featured.cta')}</Button></div>
+          <div data-reveal className="mt-10"><Button variant="product" to="/energy-collection/tarchun">{t('featured.cta')}</Button></div>
         </div>
         <div className="relative col-span-4 flex justify-center md:col-span-8 lg:col-span-5 lg:col-start-8">
           <div aria-hidden className="absolute size-[80%] rounded-full bg-[color:rgb(var(--accent-rgb)/0.2)] blur-[100px]" />

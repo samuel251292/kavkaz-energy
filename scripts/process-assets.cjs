@@ -75,6 +75,11 @@ async function backgrounds() {
     ['mindset', D, { left: 0, top: 790, width: 330, height: 204 }, 1000],
     ['ice-can-closeup', D, { left: 0, top: 1288, width: 330, height: 100 }, 1200],
     ['lineup-full', L, { left: 0, top: 0, width: 1774, height: 887 }, 1774],
+    // Performance section photos (supplied by the client).
+    // Arena: cropped below the scoreboard so no third-party sponsor signage is shown.
+    ['perf-arena', path.join(SRC, 'perf-arena.jpg'), { left: 291, top: 445, width: 1418, height: 886 }, 1400],
+    ['perf-road', path.join(SRC, 'perf-road.jpg'), { left: 0, top: 255, width: 1396, height: 1745 }, 900],
+    ['perf-village', path.join(SRC, 'perf-village.jpg'), { left: 0, top: 200, width: 1333, height: 1666 }, 900],
   ];
   for (const [name, src, ex, ow] of jobs) {
     const p = sharp(src).extract(ex).resize({ width: ow, kernel: 'lanczos3' }).modulate({ saturation: 1.02 });

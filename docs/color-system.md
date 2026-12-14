@@ -57,7 +57,12 @@ general CTAs always stay on corporate tokens.
 | Secondary (`outline`) | transparent, border + text #C9D1DB | border + text #009FE3 | #007DB5 | border #263746, text #64748B |
 | Ghost | transparent, text #C9D1DB | bg #162531, text #009FE3 | text #007DB5 | text #64748B |
 
-Focus everywhere: 2px outline #66CCFF.
+| Product (`product`) | bg = edition colour (`--product`), text #030609 | 22% lighter | 10% lighter | bg #1B2630, text #64748B |
+
+The `product` variant is only for flavour CTAs (e.g. the Tarchun Special Edition button); it reads the edition
+colour from `accentStyle(product)`. Tarchun: #168B32 with dark text = 4.62:1.
+
+Focus everywhere: 2px outline #66CCFF (product buttons use the edition tint).
 
 ## Contrast (WCAG 2.2 AA, measured)
 

@@ -39,6 +39,13 @@ export function scrollToTop(immediate = false) {
   else window.scrollTo({ top: 0, behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
+/** Smoothly scroll so `el` sits just below the fixed header. */
+export function scrollToElement(el: HTMLElement) {
+  const offset = -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0);
+  if (lenis) lenis.scrollTo(el, { offset, duration: 1.6, easing: easeInOutCubic });
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
 export function lockScroll(locked: boolean) {
   if (lenis) (locked ? lenis.stop() : lenis.start());
   document.documentElement.style.overflow = locked ? 'hidden' : '';

@@ -609,5 +609,18 @@
       "lead": "Такой страницы не существует.",
       "cta": "На главную"
     }
+  },
+  "sectionNav": {
+    "label": "Разделы страницы",
+    "hero": "Начало",
+    "manifesto": "Манифест",
+    "collection": "Коллекция",
+    "experience": "Вкусы",
+    "heritage": "Наследие",
+    "performance": "Результат",
+    "featured": "Тархун",
+    "film": "Фильм",
+    "partners": "Партнёры",
+    "newsletter": "Рассылка"
   }
 }

@@ -609,5 +609,18 @@
       "lead": "Die gesuchte Seite existiert nicht.",
       "cta": "Zur Startseite"
     }
+  },
+  "sectionNav": {
+    "label": "Bereiche dieser Seite",
+    "hero": "Start",
+    "manifesto": "Manifest",
+    "collection": "Collection",
+    "experience": "Sorten",
+    "heritage": "Herkunft",
+    "performance": "Performance",
+    "featured": "Tarchun",
+    "film": "Markenfilm",
+    "partners": "Partner",
+    "newsletter": "Newsletter"
   }
 }

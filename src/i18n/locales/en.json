@@ -609,5 +609,18 @@
       "lead": "The page you are looking for does not exist.",
       "cta": "Back to home"
     }
+  },
+  "sectionNav": {
+    "label": "Sections on this page",
+    "hero": "Start",
+    "manifesto": "Manifesto",
+    "collection": "Collection",
+    "experience": "Flavours",
+    "heritage": "Heritage",
+    "performance": "Performance",
+    "featured": "Tarchun",
+    "film": "Brand film",
+    "partners": "Partners",
+    "newsletter": "Newsletter"
   }
 }

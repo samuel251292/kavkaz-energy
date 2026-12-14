@@ -63,7 +63,7 @@ function Detail({ slug }: { slug: string }) {
             <div data-reveal className="mt-10">
               <h2 className="eyebrow">{t('pages.product.profile')}</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {profile.map((x) => <li key={x} className="border px-4 py-2 font-alt text-sm font-semibold uppercase tracking-[0.14em]" style={{ borderColor: `rgb(${p.accentRgb} / 0.5)` }}>{x}</li>)}
+                {profile.map((x, i) => <li key={i} className="border px-4 py-2 font-alt text-sm font-semibold uppercase tracking-[0.14em]" style={{ borderColor: `rgb(${p.accentRgb} / 0.5)` }}>{x}</li>)}
               </ul>
             </div>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
@@ -86,8 +86,8 @@ function Detail({ slug }: { slug: string }) {
           <p data-reveal className="mt-4 text-silver/70">{t('pages.product.infoNote')}</p>
         </div>
         <dl className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
-          {info.map(([k, v]) => (
-            <div key={k} data-reveal className="grid grid-cols-2 gap-4 border-t border-line py-5 last:border-b">
+          {info.map(([k, v], i) => (
+            <div key={i} data-reveal className="grid grid-cols-2 gap-4 border-t border-line py-5 last:border-b">
               <dt className="font-alt font-semibold uppercase tracking-[0.16em] text-silver/80">{k}</dt>
               <dd className="text-right text-silver/70">{v}</dd>
             </div>

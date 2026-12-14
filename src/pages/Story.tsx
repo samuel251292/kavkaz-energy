@@ -23,7 +23,7 @@ export default function Story() {
 
       <section className="shell py-24 lg:py-36">
         {blocks.map(([h, b], i) => (
-          <article key={h} className="grid-cols-layout gap-y-6 border-t border-line py-12 lg:py-16">
+          <article key={i} className="grid-cols-layout gap-y-6 border-t border-line py-12 lg:py-16">
             <p data-reveal className="col-span-4 font-alt text-sm font-bold tracking-[0.25em] text-gold md:col-span-2 lg:col-span-2">{String(i + 1).padStart(2, '0')}</p>
             <h2 data-reveal className="display col-span-4 text-5xl md:col-span-6 lg:col-span-4 lg:text-6xl">{t(`pages.story.${h}`)}</h2>
             <p data-reveal className="col-span-4 text-lg leading-relaxed text-silver/85 md:col-span-6 md:col-start-3 lg:col-span-5 lg:col-start-8">{t(`pages.story.${b}`)}</p>
@@ -36,7 +36,7 @@ export default function Story() {
           <h2 id="values-title" data-reveal className="display text-[clamp(3rem,7vw,6rem)]">{t('pages.story.valuesTitle')}</h2>
           <ul className="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
-              <li key={v.title} data-reveal className="bg-deep p-8 lg:p-10">
+              <li key={i} data-reveal className="bg-deep p-8 lg:p-10">
                 <span className="font-alt text-sm font-bold tracking-[0.25em] text-gold">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="display mt-6 text-4xl">{v.title}</h3>
                 <p className="mt-3 text-silver/75">{v.body}</p>

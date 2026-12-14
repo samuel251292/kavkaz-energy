@@ -23,8 +23,8 @@ export function Featured() {
           </p>
           <p data-reveal className="mt-5 max-w-lg text-lg leading-relaxed text-silver/85">{t('featured.body')}</p>
           <ul data-reveal className="mt-8 flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <li key={tag} className="border border-[#22c55e]/40 px-4 py-2 font-alt text-sm font-semibold uppercase tracking-[0.16em] text-[#bbf7d0]">{tag}</li>
+            {tags.map((tag, i) => (
+              <li key={i} className="border border-[#22c55e]/40 px-4 py-2 font-alt text-sm font-semibold uppercase tracking-[0.16em] text-[#bbf7d0]">{tag}</li>
             ))}
           </ul>
           <div data-reveal className="mt-10"><Button to="/energy-collection/tarchun">{t('featured.cta')}</Button></div>

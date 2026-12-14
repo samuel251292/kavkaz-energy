@@ -60,7 +60,7 @@ export function ProductExperience({ index }: { index: number }) {
           </div>
           <ol>
             {steps.map((s, i) => (
-              <li key={s.title} data-step className="flex min-h-[48svh] flex-col justify-center border-t border-line py-12 lg:min-h-[70svh]">
+              <li key={i} data-step className="flex min-h-[48svh] flex-col justify-center border-t border-line py-12 lg:min-h-[70svh]">
                 <span className={`font-alt text-sm font-bold tracking-[0.25em] transition-colors duration-500 ${i === step ? 'text-gold' : 'text-muted'}`}>
                   {String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
                 </span>

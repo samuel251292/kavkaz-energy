@@ -67,6 +67,8 @@ async function backgrounds() {
     ['hero-scene', D, { left: 420, top: 44, width: 410, height: 396 }, 1100],
     ['heritage-eagle', D, { left: 330, top: 998, width: 498, height: 152 }, 1800],
     ['sport', D, { left: 0, top: 1156, width: 290, height: 127 }, 900],
+    // boxer face + glove only: stops above the baked-in 'SPORT & PERFORMANCE' label
+    ['sport-tile', D, { left: 95, top: 1156, width: 150, height: 82 }, 900],
     ['lifestyle', D, { left: 260, top: 1153, width: 330, height: 130 }, 900],
     ['nature', D, { left: 560, top: 1153, width: 268, height: 130 }, 900],
     ['mountains-mobile', D, { left: 836, top: 870, width: 188, height: 130 }, 900],

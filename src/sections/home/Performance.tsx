@@ -24,7 +24,7 @@ export function PerformanceSection() {
               <Photo name="mindset" alt="" className="block size-full" imgClassName="size-full object-cover" />
             </div>
             <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden">
-              <Photo name="nature" alt="" className="block size-full" imgClassName="size-full object-cover" />
+              <Photo name="nature" alt="" className="block size-full" imgClassName="size-full object-cover object-left" />
             </div>
           </div>
         </div>

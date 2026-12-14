@@ -36,7 +36,7 @@ const CANS = [
   ['caucasus-herbs', 1276, 1425], ['peach', 1427, 1577], ['tarchun', 1580, 1730],
 ];
 async function cans() {
-  const top = 283, bottom = 730, h = bottom - top;
+  const top = 279, bottom = 768, h = bottom - top;
   for (const [slug, l, r] of CANS) {
     const w = r - l;
     const cap = 9, rad = 12;
@@ -66,7 +66,7 @@ async function backgrounds() {
     ['mountains-right', L, { left: 1090, top: 40, width: 684, height: 250 }, 1800],
     ['hero-scene', D, { left: 420, top: 44, width: 410, height: 396 }, 1100],
     ['heritage-eagle', D, { left: 330, top: 998, width: 498, height: 152 }, 1800],
-    ['sport', D, { left: 0, top: 1153, width: 290, height: 130 }, 900],
+    ['sport', D, { left: 0, top: 1156, width: 290, height: 127 }, 900],
     ['lifestyle', D, { left: 260, top: 1153, width: 330, height: 130 }, 900],
     ['nature', D, { left: 560, top: 1153, width: 268, height: 130 }, 900],
     ['mountains-mobile', D, { left: 836, top: 870, width: 188, height: 130 }, 900],

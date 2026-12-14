@@ -55,7 +55,7 @@ export function Header() {
     >
       <div className="shell flex h-[var(--header-h)] items-center justify-between gap-6">
         <Link to="/" aria-label={t('nav.home_aria')} className="relative z-10 shrink-0">
-          <Logo alt="" eager className="w-[104px] motion-safe:animate-[logoReveal_1.6s_var(--ease-smooth)_both] lg:w-[124px]" />
+          <Logo alt="" eager className="w-[80px] motion-safe:animate-[logoReveal_1.6s_var(--ease-smooth)_both] lg:w-[96px]" />
         </Link>
 
         <nav aria-label={t('nav.main')} className="hidden xl:block">

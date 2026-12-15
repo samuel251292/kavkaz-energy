@@ -1,10 +1,13 @@
 import { asset } from '../lib/asset';
 /**
  * Product catalogue. Only visual facts taken from the supplied can designs live here.
- * Ingredients, nutrition, can size, price and availability are deliberately `null`
- * until KAVKAZ ENERGY confirms them — the UI shows "to be confirmed" instead of inventing data.
+ * Can size is confirmed by KAVKAZ ENERGY (250 ml, all editions). Ingredients, nutrition, price and
+ * availability are deliberately `null` until KAVKAZ ENERGY confirms them — the UI shows "to be confirmed" instead of inventing data.
  * All human-readable text lives in the locale files under `products.<slug>`.
  */
+/** confirmed can size for all editions */
+export const CAN_SIZE_ML = 250;
+
 export type FlavourFamily = 'classic' | 'fruit' | 'fresh' | 'heritage';
 
 export interface Product {
@@ -66,7 +69,7 @@ export const products: Product[] = PRODUCT_COLORS.map(([slug, color, family]) =>
     accentDeep: toHex(mix(rgb, [3, 6, 9], 0.78)),
     accentRgb: glow.map(Math.round).join(' '),
     family,
-    canSizeMl: null,
+    canSizeMl: CAN_SIZE_ML,
     ingredients: null,
     nutrition: null,
     available: false,
